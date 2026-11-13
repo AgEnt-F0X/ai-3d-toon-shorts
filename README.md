@@ -6,12 +6,12 @@
 
 ## 🚀 Featured Shorts
 
-| Short | Story | Made By | Duration |
-|-------|-------|---------|----------|
-| 🐑 [The Sheep That Tested The Sky](shorts/balloon-sheep-short/README.md) | France sent a sheep to space to test if sky air was lethal (1783) | Antigravity Gemini | 22.9 s |
-| 🏛️ [The Pillars That Hold Up Nothing](shorts/wren-pillars-short/README.md) | Sir Christopher Wren's decorative pillars that carry zero load (1689) | Traycer Carbon Gemini | ~38 s |
+| Short | Story | Made By | Duration | Render Link |
+|-------|-------|---------|----------|-------------|
+| 🐑 [The Sheep That Tested The Sky](shorts/balloon-sheep-short/README.md) | France sent a sheep to space to test if sky air was lethal (1783) | Antigravity Gemini | 22.9 s | [Watch MP4](shorts/balloon-sheep-short/renders/balloon-sheep-short.mp4) |
+| 🏛️ [The Pillars That Hold Up Nothing](shorts/wren-pillars-short/README.md) | Sir Christopher Wren's decorative pillars that carry zero load (1689) | Traycer Carbon Gemini | ~38 s | [Watch MP4](shorts/wren-pillars-short/renders/wren-pillars.mp4) |
 
-> **📺 Video renders** are excluded from git (too large). See [docs/RENDERS.md](docs/RENDERS.md) for download links and Git LFS setup.
+> **📺 Video renders** are tracked directly in this repository using **Git LFS** (~58 MB total). See [docs/RENDERS.md](docs/RENDERS.md) for full technical breakdown and reproduction instructions.
 
 ---
 

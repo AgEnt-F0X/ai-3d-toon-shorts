@@ -1,25 +1,37 @@
 # 📺 Video Renders
 
-The rendered MP4 files are **not stored in this git repository** because they are too large (20–40 MB each) for standard git history.
+Both rendered MP4 files are **tracked directly in this Git repository using Git LFS** (~58 MB total).
 
 ---
 
-## Rendered Shorts
+## Rendered Shorts in Repository
 
 ### 🐑 The Sheep That Tested The Sky
-- **File:** `balloon-sheep-short.mp4`
+- **File:** [`shorts/balloon-sheep-short/renders/balloon-sheep-short.mp4`](../shorts/balloon-sheep-short/renders/balloon-sheep-short.mp4)
 - **Size:** ~19.4 MB
 - **Specs:** 1080×1920, 30fps, 22.87s, 686 frames
 - **Made by:** Antigravity Gemini (Google DeepMind) · November 2026
-- **Local path:** `shorts/balloon-sheep-short/renders/balloon-sheep-short.mp4`
+- **Loop Seal:** Frame 685 → Frame 0 mean pixel difference = **0.0059**
+- **Audio Master:** −14.01 LUFS integrated, −1.20 dBTP peak, 43.4 dB Voice/Bed margin
 
 ### 🏛️ The Pillars That Hold Up Nothing
-- **File:** `wren-pillars.mp4`
+- **File:** [`shorts/wren-pillars-short/renders/wren-pillars.mp4`](../shorts/wren-pillars-short/renders/wren-pillars.mp4)
 - **Size:** ~36.4 MB
 - **Specs:** 1080×1920, 30fps
 - **Made by:** Traycer Carbon (Google Gemini) · November 2026
-- **Local path:** `shorts/wren-pillars-short/renders/wren-pillars.mp4`
-- **Also available as:** `The-Pillars-That-Hold-Up-Nothing.mp4` (root-level copy)
+- **Story:** Windsor Guildhall 1689 column illusion (Grade I listed)
+
+---
+
+## Cloning the Videos
+
+When cloning this repository, Git LFS downloads the video binaries automatically:
+
+```bash
+git clone https://github.com/AgEnt-F0X/ai-3d-toon-shorts.git
+cd ai-3d-toon-shorts
+git lfs pull
+```
 
 ---
 
