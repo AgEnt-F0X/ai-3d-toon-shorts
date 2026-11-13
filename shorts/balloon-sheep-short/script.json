@@ -1,0 +1,110 @@
+{
+  "title": "The Sheep That Tested The Sky",
+  "lead": 0.02,
+  "gap": 0.08,
+  "outro": 0.06,
+  "loop": true,
+  "sources": [
+    "Palace of Versailles Archives — Flight of the Montgolfier Aerostatic Machine at Versailles (19 September 1783)",
+    "Musée de l'Air et de l'Espace, Le Bourget — Montauciel the Sheep, the Duck, and the Rooster"
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "beat": "hook",
+      "light": "day",
+      "emotion": "urgent_hook",
+      "voices": { "am_michael": 0.90, "am_puck": 0.10 },
+      "speed": 1.26,
+      "pitch_semi": 1.0,
+      "gain_db": 1.2,
+      "gap": 0.10,
+      "text": "France launched a sheep into the clouds to test if humans would explode."
+    },
+    {
+      "id": 2,
+      "beat": "setting",
+      "light": "day",
+      "emotion": "rising_tension",
+      "voices": { "am_michael": 0.92, "am_puck": 0.08 },
+      "speed": 1.28,
+      "pitch_semi": 0.4,
+      "gain_db": 0.4,
+      "gap": 0.08,
+      "text": "In seventeen eighty-three, King Louis refused to risk a human on the first balloon."
+    },
+    {
+      "id": 3,
+      "beat": "rage",
+      "light": "day",
+      "emotion": "character_shout",
+      "speaker": "doctor",
+      "voices": { "am_fenrir": 0.92, "am_michael": 0.08 },
+      "speed": 1.25,
+      "pitch_semi": 2.0,
+      "gain_db": 2.0,
+      "gap": 0.10,
+      "text": "Toxic sky air will boil their blood!"
+    },
+    {
+      "id": 4,
+      "beat": "build",
+      "light": "day",
+      "emotion": "ultimatum_sly",
+      "voices": { "am_michael": 0.90, "am_puck": 0.10 },
+      "speed": 1.28,
+      "pitch_semi": 0.3,
+      "gain_db": 0.4,
+      "gap": 0.10,
+      "text": "So they tied a sheep named Climb-to-the-Sky into the wicker basket."
+    },
+    {
+      "id": 5,
+      "beat": "flight",
+      "light": "day",
+      "emotion": "mock_triumph",
+      "voices": { "am_michael": 0.88, "am_puck": 0.12 },
+      "speed": 1.28,
+      "pitch_semi": 0.8,
+      "gain_db": 0.8,
+      "gap": 0.10,
+      "text": "The balloon flew two miles and softly crashed in the royal woods."
+    },
+    {
+      "id": 6,
+      "beat": "pivot",
+      "light": "night",
+      "emotion": "intimate_reveal",
+      "voices": { "am_michael": 0.92, "am_onyx": 0.08 },
+      "speed": 1.20,
+      "pitch_semi": -0.7,
+      "gain_db": -0.3,
+      "gap": 0.10,
+      "text": "You see, the sheep was happily chewing grass without a scratch,"
+    },
+    {
+      "id": 7,
+      "beat": "reveal",
+      "light": "golden",
+      "emotion": "sly_punch",
+      "voices": { "am_michael": 0.90, "am_puck": 0.10 },
+      "speed": 1.25,
+      "pitch_semi": 0.6,
+      "gain_db": 0.8,
+      "gap": 0.08,
+      "text": "proving the open sky wouldn't kill anyone at all—"
+    },
+    {
+      "id": 8,
+      "beat": "loop_tail",
+      "light": "golden",
+      "emotion": "loop_connector",
+      "voices": { "am_michael": 0.88, "am_puck": 0.12 },
+      "speed": 1.26,
+      "pitch_semi": 1.0,
+      "gain_db": 1.0,
+      "gap": 0.0,
+      "text": "and that’s the ridiculous reason why"
+    }
+  ]
+}

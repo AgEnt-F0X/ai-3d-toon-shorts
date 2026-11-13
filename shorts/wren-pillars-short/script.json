@@ -1,0 +1,118 @@
+{
+  "title": "The Pillars That Hold Up Nothing",
+  "lead": 0.02,
+  "gap": 0.11,
+  "outro": 0.06,
+  "loop": true,
+  "sources": [
+    "Historic England, National Heritage List for England Entry 1117708 (The Guildhall, High Street, Windsor, 1689)",
+    "Royal Borough of Windsor & Maidenhead Museum — History of Windsor Guildhall & Sir Christopher Wren's interior columns"
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "beat": "hook",
+      "light": "day",
+      "emotion": "urgent_hook",
+      "voices": { "am_michael": 0.90, "am_puck": 0.10 },
+      "speed": 1.18,
+      "pitch_semi": 0.9,
+      "gain_db": 1.2,
+      "target_slot": [0.02, 4.289],
+      "gap": 0.14,
+      "text": "He secretly left a two-inch gap at the top of every pillar holding up this town hall."
+    },
+    {
+      "id": 2,
+      "beat": "setting",
+      "light": "day",
+      "emotion": "rising_tension",
+      "voices": { "am_michael": 0.92, "am_puck": 0.08 },
+      "speed": 1.24,
+      "pitch_semi": 0.4,
+      "gain_db": 0.4,
+      "target_slot": [4.429, 10.519],
+      "gap": 0.08,
+      "text": "It's sixteen eighty-nine, and when the mayor walks in and sees a giant ceiling with nothing underneath, his face goes purple."
+    },
+    {
+      "id": 3,
+      "beat": "rage",
+      "light": "day",
+      "emotion": "character_shout",
+      "speaker": "mayor",
+      "voices": { "am_fenrir": 0.92, "am_michael": 0.08 },
+      "speed": 1.20,
+      "pitch_semi": 1.6,
+      "gain_db": 2.0,
+      "target_slot": [10.599, 13.163],
+      "gap": 0.13,
+      "text": "One meeting upstairs and we'll crash right through the floor!"
+    },
+    {
+      "id": 4,
+      "beat": "build",
+      "light": "day",
+      "emotion": "ultimatum_sly",
+      "voices": { "am_michael": 1.0 },
+      "speed": 1.22,
+      "pitch_semi": 0.2,
+      "gain_db": 0.3,
+      "target_slot": [13.293, 19.018],
+      "gap": 0.12,
+      "text": "So the council refuses to pay the architect a single penny until he builds four stone columns down the middle."
+    },
+    {
+      "id": 5,
+      "beat": "stomp",
+      "light": "day",
+      "emotion": "mock_triumph",
+      "voices": { "am_michael": 0.88, "am_puck": 0.12 },
+      "speed": 1.24,
+      "pitch_semi": 1.0,
+      "gain_db": 1.0,
+      "target_slot": [19.138, 24.205],
+      "gap": 0.18,
+      "text": "The council marches upstairs, stomps on the boards, and cheers, convinced their pillars saved the building."
+    },
+    {
+      "id": 6,
+      "beat": "pivot",
+      "light": "night",
+      "emotion": "intimate_reveal",
+      "voices": { "am_michael": 0.92, "am_onyx": 0.08 },
+      "speed": 1.14,
+      "pitch_semi": -0.8,
+      "gain_db": -0.3,
+      "target_slot": [24.385, 30.709],
+      "gap": 0.13,
+      "text": "You see, his heavy oak beams were angled into the outer stone walls like an arch, carrying the whole room on their own."
+    },
+    {
+      "id": 7,
+      "beat": "reveal",
+      "light": "golden",
+      "emotion": "sly_punch",
+      "voices": { "am_michael": 0.90, "am_puck": 0.10 },
+      "speed": 1.16,
+      "pitch_semi": 0.6,
+      "gain_db": 0.9,
+      "target_slot": [30.839, 34.50],
+      "gap": 0.12,
+      "text": "So to prove them wrong, he stopped every pillar two inches short of the wood."
+    },
+    {
+      "id": 8,
+      "beat": "loop_tail",
+      "light": "golden",
+      "emotion": "loop_connector",
+      "voices": { "am_michael": 0.88, "am_puck": 0.12 },
+      "speed": 1.19,
+      "pitch_semi": 1.0,
+      "gain_db": 1.0,
+      "target_slot": [34.62, 39.439],
+      "gap": 0.0,
+      "text": "Three hundred years later, the ceiling hasn't budged, and crowds still gather underneath just because"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "shots": [
+    { "id": 1, "a": 0, "b": 104, "light": "day", "note": "Hook: Montgolfier balloon & sheep" },
+    { "id": 2, "a": 104, "b": 230, "light": "day", "note": "Versailles: King Louis & courtiers" },
+    { "id": 3, "a": 230, "b": 278, "light": "day", "note": "Doctor rage & poison air panic" },
+    { "id": 4, "a": 278, "b": 375, "light": "day", "note": "Wicker basket loading: sheep Montauciel" },
+    { "id": 5, "a": 375, "b": 475, "light": "day", "note": "Flight into clouds & woods landing" },
+    { "id": 6, "a": 475, "b": 568, "light": "night", "note": "You see mechanism: sheep calmly eating grass" },
+    { "id": 7, "a": 568, "b": 638, "light": "golden", "note": "Royal triumph: sky proven safe" },
+    { "id": 8, "a": 638, "b": 686, "light": "golden", "note": "Seamless loop glide to Frame 0" }
+  ],
+  "flash": [230, 234],
+  "xfade": [[670, 686]]
+}
