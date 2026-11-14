@@ -15,6 +15,8 @@ When asked to build an animated story short, RicksClips-style 3D/2D cartoon shor
   *(Never import `scipy` inside Python 3.12; always use `.faceless-shorts\venv` for `scipy`/`kokoro`/`faster_whisper`.)*
 - **3D WebGL Bundling & Capture:**
   Use `esbuild` + `node tools/capture.mjs` (Chrome ANGLE GPU). Never use Remotion webpack bundles on `C:` (each copies `1.3 GB` into `%TEMP%`).
+- **ElevenLabs Skill & TTS Synthesis:**
+  Use the ElevenLabs skill for voice IDs, emotion tags, and voice_settings knowledge, but implement all ElevenLabs TTS synthesis exclusively in Python inside tools/voice_align.py (never in src/ or Node.js) so voice.wav, words.json, voice_env.json, build_soundtrack.py, and lint_project.py remain intact.
 
 ## 3. Non-Negotiable Creative & Technical Guardrails
 1. **Hook & Seamless Loop:** Sentence 1 must hook in the first 6 words with a concrete paradox (`0.00 s`). Sentence 8 must end on an open connector (`"...just because"`, `"...wondering why"`) that grammatically continues into Sentence 1 while the camera glides back to `LOOP_CAM_POS` (Frame `0`). Never use vague idioms like *"loses the fight"*—state concrete stakes (money, survival, law).

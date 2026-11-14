@@ -11,6 +11,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { twoTone } from "./shade";
 import { ctex } from "./paint";
+import { NOINK } from "./ink";
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
@@ -108,26 +109,95 @@ export function buildMarketStall(x: number, z: number, yaw: number, stripeHex = 
   return g;
 }
 
-/** Royal Palace Balcony with stone balusters & gold trim. */
-export function buildRoyalBalcony(x: number, y: number, z: number, width = 3.6): THREE.Group {
+/** Ornate Stone & Gold Royal Balcony / Podium for Kings, Emperors & Mayors. */
+export function buildRoyalBalcony(x = 0, z = 0, yaw = 0): THREE.Group {
   const g = new THREE.Group();
-  const mStone = twoTone(new THREE.MeshLambertMaterial({ color: "#d6cfbe" }));
-  const mGold = twoTone(new THREE.MeshLambertMaterial({ color: "#d4a945" }));
-  const slab = new THREE.Mesh(new THREE.BoxGeometry(width, 0.25, 1.5), mStone);
-  slab.position.set(0, 0.125, 0);
-  g.add(slab);
-  const rail = new THREE.Mesh(new THREE.BoxGeometry(width, 0.08, 0.14), mGold);
-  rail.position.set(0, 1.05, 0.65);
-  g.add(rail);
-  const count = Math.floor(width / 0.35);
-  for (let i = 0; i <= count; i++) {
-    const bx = -width * 0.5 + 0.15 + i * ((width - 0.3) / count);
-    const bal = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.85, 10), mStone);
-    bal.position.set(bx, 0.6, 0.65);
-    g.add(bal);
+  const mStone = twoTone(new THREE.MeshLambertMaterial({ color: "#e7e5e4" }));
+  const mDrape = twoTone(new THREE.MeshLambertMaterial({ color: "#991b1b" }));
+  const mGold = twoTone(new THREE.MeshLambertMaterial({ color: "#fbbf24" }));
+
+  const base = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.15, 2.2), mStone);
+  base.position.y = 0.575;
+  const railFront = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.85, 0.22), mStone);
+  railFront.position.set(0, 1.55, -1.0);
+  const banner = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.95, 0.26), mDrape);
+  banner.position.set(0, 1.35, -1.02);
+  const crest = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.30, 12), mGold);
+  crest.rotation.x = Math.PI / 2;
+  crest.position.set(0, 1.42, -1.03);
+  g.add(base, railFront, banner, crest);
+
+  g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  g.position.set(x, 0, z); g.rotation.y = yaw;
+  return g;
+}
+
+/** Upstairs Council Chamber Furniture: Green-baize council table, framed portraits & arched sash windows. */
+export function buildCouncilChamberProps(upperY: number): THREE.Group {
+  const g = new THREE.Group();
+  const mOak = twoTone(new THREE.MeshLambertMaterial({ color: "#7d512d" }));
+  const mBaize = twoTone(new THREE.MeshLambertMaterial({ color: "#2d6b45" }));
+  const mGold = twoTone(new THREE.MeshLambertMaterial({ color: "#d9b04c" }));
+
+  // Ceremonial Council Table behind the stomping councillors (z = 4.6)
+  const top = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.12, 1.25), mOak);
+  top.position.set(0, upperY + 0.82, 4.6);
+  const cloth = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.03, 1.0), mBaize);
+  cloth.position.set(0, upperY + 0.89, 4.6);
+  g.add(top, cloth);
+  for (const tx of [-1.65, 1.65]) for (const tz of [4.1, 5.1]) {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.82, 0.14), mOak);
+    leg.position.set(tx, upperY + 0.41, tz);
+    g.add(leg);
+  }
+
+  // Three gilded framed oil portraits + Royal Crest on the upstairs brick wall (z = 6.52)
+  const portCols = ["#3d4f6e", "#6e3838", "#3f5944"];
+  [-2.6, 0.0, 2.6].forEach((px, i) => {
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.45, 0.08), mGold);
+    frame.position.set(px, upperY + 2.45, 6.54);
+    const canvasM = twoTone(new THREE.MeshLambertMaterial({ color: portCols[i] }));
+    const pic = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.25, 0.09), canvasM);
+    pic.position.set(px, upperY + 2.45, 6.53);
+    g.add(frame, pic);
+  });
+
+  // Hanging wrought-iron chandeliers / lanterns
+  const mIron = twoTone(new THREE.MeshLambertMaterial({ color: "#363a45" }));
+  const mGlow = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.7, 0.9), fog: false });
+  for (const lx of [-2.2, 2.2]) {
+    const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.1, 6), mIron);
+    chain.position.set(lx, 3.7, 1.8);
+    const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.36, 0.28), mIron);
+    lamp.position.set(lx, 3.05, 1.8);
+    const core = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.24, 0.20), mGlow);
+    core.position.set(lx, 3.05, 1.8);
+    g.add(chain, lamp, core);
+  }
+
+  g.traverse((o) => { if ((o as THREE.Mesh).isMesh && (o as THREE.Mesh).material !== mGlow) { o.castShadow = true; o.receiveShadow = true; } });
+  return g;
+}
+
+/** Wooden architect inspection platform/ladder beside the front pillar for Shot 7. */
+export function buildArchitectScaffold(x: number, z: number): THREE.Group {
+  const g = new THREE.Group();
+  const mWood = twoTone(new THREE.MeshLambertMaterial({ color: "#a67546" }));
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.09, 1.1), mWood);
+  deck.position.set(0, 2.36, 0);
+  g.add(deck);
+  for (const sx of [-0.46, 0.46]) for (const sz of [-0.46, 0.46]) {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.4, 0.08), mWood);
+    post.position.set(sx, 1.2, sz);
+    g.add(post);
+  }
+  for (let ry = 0.4; ry <= 2.1; ry += 0.42) {
+    const rung = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.92), mWood);
+    rung.position.set(0.46, ry, 0);
+    g.add(rung);
   }
   g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  g.position.set(x, y, z);
+  g.position.set(x, 0, z);
   return g;
 }
 
@@ -232,45 +302,71 @@ export function buildMontgolfierBalloon(): THREE.Group {
   return g;
 }
 
-/** Wooden sailing galleon / frigate hull snippet. */
-export function buildSailingShipHull(x: number, z: number, length = 7.0): THREE.Group {
+/** Wooden Sailing Ship Deck / Hull Section with Mast, Yardarm & Billowing Sail. */
+export function buildSailingShipHull(x = 0, z = 0, yaw = 0): THREE.Group {
   const g = new THREE.Group();
-  const mHull = twoTone(new THREE.MeshLambertMaterial({ color: "#543820" }));
-  const mDeck = twoTone(new THREE.MeshLambertMaterial({ color: "#8a623a" }));
-  const hull = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 0.9, length, 12, 1, false, 0, Math.PI), mHull);
-  hull.rotation.z = Math.PI / 2;
-  hull.rotation.y = Math.PI / 2;
-  hull.position.set(0, 0.8, 0);
-  g.add(hull);
-  const deck = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.1, length * 0.95), mDeck);
-  deck.position.set(0, 0.82, 0);
-  g.add(deck);
+  const mHull = twoTone(new THREE.MeshLambertMaterial({ color: "#713f12" }));
+  const mDeck = twoTone(new THREE.MeshLambertMaterial({ color: "#a16207" }));
+  const mSail = twoTone(new THREE.MeshLambertMaterial({ color: "#f8fafc", side: THREE.DoubleSide }));
+  const mGold = twoTone(new THREE.MeshLambertMaterial({ color: "#eab308" }));
+
+  const hull = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.4, 7.2), mHull);
+  hull.position.y = 0.7;
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.12, 7.0), mDeck);
+  deck.position.y = 1.42;
+  g.add(hull, deck);
+
+  for (const sx of [-1.72, 1.72]) {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.55, 7.0), mHull);
+    rail.position.set(sx, 1.72, 0);
+    g.add(rail);
+  }
+
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 6.2, 12), mHull);
+  mast.position.set(0, 4.4, 0.4);
+  const yard = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 3.8, 10), mHull);
+  yard.rotation.z = Math.PI / 2;
+  yard.position.set(0, 5.8, 0.4);
+  const sail = new THREE.Mesh(new THREE.BoxGeometry(3.5, 2.6, 0.12), mSail);
+  sail.position.set(0, 4.4, 0.55);
+  const trim = new THREE.Mesh(new THREE.BoxGeometry(3.65, 0.25, 0.25), mGold);
+  trim.position.set(0, 1.45, -3.55);
+  g.add(mast, yard, sail, trim);
+
   g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  g.position.set(x, 0, z);
+  g.position.set(x, 0, z); g.rotation.y = yaw;
   return g;
 }
 
-/** Bronze/Iron cannon mounted on wooden wheeled carriage. */
-export function buildCannonOnCarriage(x: number, z: number, yaw: number): THREE.Group {
+/** 18th/19th-Century Naval / Siege Cannon on Wooden Wheeled Carriage. */
+export function buildCannonOnCarriage(x = 0, z = 0, yaw = 0): THREE.Group {
   const g = new THREE.Group();
-  const mBronze = twoTone(new THREE.MeshLambertMaterial({ color: "#4f555c" }));
-  const mWood = twoTone(new THREE.MeshLambertMaterial({ color: "#784b28" }));
-  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 1.6, 14), mBronze);
-  barrel.rotation.x = Math.PI / 2 + 0.12;
-  barrel.position.set(0, 0.58, 0.2);
-  g.add(barrel);
-  const carriage = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.35, 1.1), mWood);
-  carriage.position.set(0, 0.35, 0);
-  g.add(carriage);
-  for (const sx of [-0.38, 0.38]) {
-    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.08, 12), mWood);
-    wheel.rotation.z = Math.PI / 2;
-    wheel.position.set(sx, 0.28, -0.1);
-    g.add(wheel);
+  const mIron = twoTone(new THREE.MeshLambertMaterial({ color: "#334155" }));
+  const mWood = twoTone(new THREE.MeshLambertMaterial({ color: "#854d0e" }));
+  const mBrass = twoTone(new THREE.MeshLambertMaterial({ color: "#eab308" }));
+
+  const cheekL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.55, 1.55), mWood);
+  cheekL.position.set(-0.34, 0.52, 0);
+  const cheekR = cheekL.clone();
+  cheekR.position.x = 0.34;
+  g.add(cheekL, cheekR);
+
+  for (const sx of [-0.46, 0.46]) for (const sz of [-0.48, 0.48]) {
+    const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.12, 14), mWood);
+    wh.rotation.z = Math.PI / 2;
+    wh.position.set(sx, 0.28, sz);
+    g.add(wh);
   }
+
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.26, 1.85, 16), mIron);
+  barrel.rotation.x = Math.PI / 2 - 0.12;
+  barrel.position.set(0, 0.78, 0.15);
+  const cascabel = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), mBrass);
+  cascabel.position.set(0, 0.67, -0.78);
+  g.add(barrel, cascabel);
+
   g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  g.position.set(x, 0, z);
-  g.rotation.y = yaw;
+  g.position.set(x, 0, z); g.rotation.y = yaw;
   return g;
 }
 
@@ -292,24 +388,23 @@ export function buildSteamBoiler(x: number, z: number): THREE.Group {
 
 // ---------------- Props & Cutaway Helpers ----------------
 
-/** Medieval/Pirate iron-banded treasure chest. */
-export function buildTreasureChest(x: number, y: number, z: number, openAmt = 0): THREE.Group {
+/** Banded Oak & Gold Treasure Chest / Exchequer Coffer (for financial / tax / ransom shorts). */
+export function buildTreasureChest(x = 0, y = 0, z = 0, yaw = 0): THREE.Group {
   const g = new THREE.Group();
-  const mWood = twoTone(new THREE.MeshLambertMaterial({ color: "#5c381e" }));
-  const mGold = twoTone(new THREE.MeshLambertMaterial({ color: "#eab308" }));
-  const base = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.45, 0.55), mWood);
-  base.position.set(0, 0.225, 0);
-  g.add(base);
-  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.8, 12, 1, false, 0, Math.PI), mWood);
+  const mWood = twoTone(new THREE.MeshLambertMaterial({ color: "#78350f" }));
+  const mGold = twoTone(new THREE.MeshLambertMaterial({ color: "#fbbf24" }));
+
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.62, 0.72), mWood);
+  box.position.y = 0.31;
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 1.15, 14, 1, false, 0, Math.PI), mWood);
   lid.rotation.z = Math.PI / 2;
-  lid.position.set(0, 0.45, -0.26);
-  lid.rotation.x = -openAmt * 1.2;
-  g.add(lid);
-  const lock = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.10, 0.04), mGold);
-  lock.position.set(0, 0.35, 0.28);
-  g.add(lock);
+  lid.position.y = 0.62;
+  const lock = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.24, 0.76), mGold);
+  lock.position.y = 0.56;
+  g.add(box, lid, lock);
+
   g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  g.position.set(x, y, z);
+  g.position.set(x, y, z); g.rotation.y = yaw;
   return g;
 }
 
@@ -327,37 +422,55 @@ export function buildBarrelCluster(x: number, z: number): THREE.Group {
   return g;
 }
 
-/** Victorian gas street lantern on wrought iron post. */
-export function buildStreetLantern(x: number, z: number, height = 3.6): THREE.Group {
+/** Wrought-Iron Street / Courtyard Standing Lantern with Glowing Warm Core. */
+export function buildStreetLantern(x = 0, z = 0): THREE.Group {
   const g = new THREE.Group();
-  const mIron = twoTone(new THREE.MeshLambertMaterial({ color: "#22252a" }));
-  const mGlow = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.0, 1.1), fog: false });
-  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, height, 10), mIron);
-  post.position.set(0, height * 0.5, 0);
-  g.add(post);
-  const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.45, 0.35), mIron);
-  lamp.position.set(0, height + 0.25, 0);
-  const core = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.30, 0.22), mGlow);
-  core.position.set(0, height + 0.25, 0);
-  g.add(lamp, core);
-  g.traverse((o) => { if ((o as THREE.Mesh).isMesh && (o as THREE.Mesh).material !== mGlow) { o.castShadow = true; o.receiveShadow = true; } });
+  const mIron = twoTone(new THREE.MeshLambertMaterial({ color: "#1e293b" }));
+  const mGlow = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.8, 0.85), fog: false });
+
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 3.2, 10), mIron);
+  post.position.y = 1.6;
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.48, 0.36), mIron);
+  head.position.y = 3.35;
+  const core = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.34, 0.26), mGlow);
+  core.position.y = 3.35;
+  core.layers.set(NOINK);
+  g.add(post, head, core);
+
+  post.castShadow = post.receiveShadow = true;
+  head.castShadow = head.receiveShadow = true;
   g.position.set(x, 0, z);
   return g;
 }
 
-/** Animates glowing cyan/gold load & flow arrows for Shot 6 ('You see,') Night-Blue mechanism reveals! */
-export function buildBlueprintDiagram(waypoints: THREE.Vector3[], numArrows = 6, hex = "#38bdf8"): { group: THREE.Group; arrows: THREE.Mesh[] } {
+/** Generic Shot 6 ('You see,') Night-Blue Glowing HDR Blueprint Cutaway Path + Animated Cones. */
+export function buildBlueprintDiagram(waypoints: ([number, number, number] | THREE.Vector3)[], arrowCount = 6): { group: THREE.Group; arrows: THREE.Mesh[]; points: THREE.Vector3[] } {
   const group = new THREE.Group();
-  const arrows: THREE.Mesh[] = [];
-  const mArrow = new THREE.MeshBasicMaterial({ color: new THREE.Color(hex), fog: false });
-  const geo = new THREE.ConeGeometry(0.12, 0.35, 8);
-  geo.rotateX(Math.PI / 2);
-  for (let i = 0; i < numArrows; i++) {
-    const mesh = new THREE.Mesh(geo, mArrow);
-    group.add(mesh);
-    arrows.push(mesh);
+  const hdrCyan = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.35, 2.3, 3.4), fog: false });
+  const hdrGold = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.3, 2.1, 0.35), fog: false });
+  const points = waypoints.map((p) => p instanceof THREE.Vector3 ? p : new THREE.Vector3(...p));
+
+  for (let i = 0; i < points.length - 1; i++) {
+    const a = points[i], b = points[i + 1];
+    const dist = a.distanceTo(b);
+    const seg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, dist), hdrCyan);
+    seg.position.lerpVectors(a, b, 0.5);
+    seg.lookAt(b);
+    seg.layers.set(NOINK);
+    group.add(seg);
   }
-  return { group, arrows };
+
+  const coneGeo = new THREE.ConeGeometry(0.16, 0.42, 4);
+  coneGeo.rotateX(Math.PI / 2);
+  const arrows: THREE.Mesh[] = [];
+  for (let k = 0; k < arrowCount; k++) {
+    const ar = new THREE.Mesh(coneGeo, k % 2 === 0 ? hdrGold : hdrCyan);
+    ar.layers.set(NOINK);
+    group.add(ar);
+    arrows.push(ar);
+  }
+  group.visible = false;
+  return { group, arrows, points };
 }
 
 /** Load CC0 .glb models snapped to y=0 and converted to twoTone Lambert. */

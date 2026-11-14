@@ -165,11 +165,14 @@ Edit `script.json` per-line voice params:
 
 ---
 
-## Step 7: Generate Voice
+## Step 7: Generate Voice (ElevenLabs Native Emotion or Kokoro Fallback)
 
+Set `ELEVENLABS_API_KEY` for ultra-expressive ElevenLabs voice synthesis (native emotion tags, line-to-line request stitching, and loop inflection):
 ```powershell
+$env:ELEVENLABS_API_KEY = "your-api-key"
 C:\Users\Admin\.faceless-shorts\venv\Scripts\python.exe tools/voice_align.py
 ```
+If `ELEVENLABS_API_KEY` is not set, `tools/voice_align.py` automatically falls back to local Kokoro TTS.
 
 Listen to `data/voice.wav`. Check:
 - [ ] No clipping

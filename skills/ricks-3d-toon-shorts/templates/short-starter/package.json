@@ -1,5 +1,5 @@
 {
-  "name": "wren-pillars-short",
+  "name": "ai-3d-toon-short",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
     "check": "npm run build && node tools/capture.mjs check",
     "stills": "npm run build && node tools/capture.mjs stills",
     "sheet": "npm run build && node tools/capture.mjs sheet",
-    "render": "npm run build && node tools/capture.mjs video renders/wren-pillars.mp4"
+    "render": "npm run build && node tools/capture.mjs video renders/short.mp4"
   },
   "dependencies": {
     "postprocessing": "6.37.2",

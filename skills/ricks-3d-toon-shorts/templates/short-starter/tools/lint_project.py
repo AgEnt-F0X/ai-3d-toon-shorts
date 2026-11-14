@@ -93,6 +93,16 @@ if mix_p.exists():
             ok(f"Integrated loudness hits target ({lufs:.1f} LUFS)")
 
 # 3. Code & Micro-Acting Wiring Checks
+idx_p = P / "index.html"
+if idx_p.exists() and sj.exists():
+    html_txt = idx_p.read_text(encoding="utf-8")
+    expected_title = S.get("title", "")
+    if "The Pillars That Hold Up Nothing" in html_txt and expected_title != "The Pillars That Hold Up Nothing":
+        fail("index.html still has hardcoded 'The Pillars That Hold Up Nothing' <title> leftover from template",
+             f"Update <title> in index.html to '{expected_title} — 3D Toon Short'!")
+    else:
+        ok("index.html title is clean (no leftover template title)")
+
 cast_p = P / "src" / "cast.ts"
 story_p = P / "src" / "story.ts"
 if cast_p.exists():
@@ -104,16 +114,11 @@ if cast_p.exists():
         ok("30fps syllable lip-sync (voice_env.json -> talk) wired in src/cast.ts")
 
     # Animation & Micro-Acting check: ensure characters aren't completely frozen
-    has_micro_acting = (
-        "saccadeAt" in ct or "idleAlive" in ct or
-        bool(re.search(r"(look|lookY)\s*:", ct)) or
-        "phase" in ct
-    )
-    if not has_micro_acting:
-        fail("Characters appear static (no eye saccades, idle alive breathing, or dynamic look/phase in src/cast.ts)",
-             "Import { saccadeAt, idleAlive } from './anim' and apply dynamic gaze/breathing to characters so they don't freeze!")
+    if "saccadeAt" not in ct and "idleAlive" not in ct and "look:" not in ct:
+        fail("Characters in src/cast.ts lack dynamic eye-darts or idle breathing",
+             "Import { saccadeAt, idleAlive } from './anim' in src/cast.ts and wire look/lookY/phase/headTilt per frame!")
     else:
-        ok("Continuous character micro-acting (saccades, breathing, or dynamic gaze) verified in src/cast.ts")
+        ok("Dynamic eye-darts / idle micro-acting verified in src/cast.ts")
 
 if story_p.exists():
     stt = story_p.read_text(encoding="utf-8")
@@ -123,14 +128,17 @@ if story_p.exists():
     else:
         ok("LOOP_CAM_POS visual loop anchor verified in src/story.ts")
 
-    # Camera variety check: count distinct camera positions or shot definitions
-    cam_matches = re.findall(r"(\[[\d\.\-\s]+,\s*[\d\.\-\s]+,\s*[\d\.\-\s]+\])", stt)
-    shot_matches = re.findall(r"id:\s*([1-8])", stt)
-    if len(cam_matches) < 6 and len(shot_matches) < 6:
-        fail(f"Insufficient camera angle variety found in src/story.ts ({len(cam_matches)} angles)",
-             "Ensure each of the 8 shots has a distinct camera perspective (over-shoulder, low-angle hero, wide establishing, tight macro close-up)!")
+    # Camera variety check
+    dolly_calls = re.findall(r"dolly\(\s*\[([^\]]+)\]", stt)
+    unique_cams = len(set(dolly_calls))
+    if unique_cams < 5:
+        cam_matches = re.findall(r"(\[[\d\.\-\s]+,\s*[\d\.\-\s]+,\s*[\d\.\-\s]+\])", stt)
+        unique_cams = max(unique_cams, len(set(cam_matches)))
+    if unique_cams < 5:
+        fail(f"Only {unique_cams} distinct camera positions found in src/story.ts",
+             "Ensure each of the 8 shots uses distinct camera angles (wide, low-angle hero, close-up rage, cutaway)!")
     else:
-        ok(f"Dynamic camera variety verified (multi-perspective angles across shots)")
+        ok(f"Camera angle variety verified ({unique_cams} distinct dolly framings in src/story.ts)")
 
 # 4. Clean Template Checks (index.html title match)
 html_p = P / "index.html"

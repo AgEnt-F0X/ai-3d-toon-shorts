@@ -22,7 +22,8 @@ const SH_FELT: C3 = [0.62, 0.62, 0.70];
 export type Build = "adult" | "stout" | "kid";
 export type HatKind =
   | "wren_wig_tricorn" | "mayor_wig_hat" | "alderman_hat" | "mason_cap" | "cap" | "hair"
-  | "helmet_plume" | "crown" | "hood" | "bicorn" | "top_hat" | "bowler_hat" | "officer_cap"
+  | "crown_gold" | "roman_helmet" | "bicorn_navy" | "top_hat" | "officer_cap"
+  | "helmet_plume" | "crown" | "hood" | "bicorn" | "bowler_hat"
   | null;
 
 export type Outfit = {
@@ -94,11 +95,19 @@ export const SOLDIER_1700S: Outfit = {
   jacket: "#223b7a", vest: "#eae5d6", cravat: true, cuffs: "#b83034",
   pants: "#eae5d6", boots: INK, hat: "bicorn", buttons: "#f0c850", build: "adult"
 };
+export const NAVAL_CAPTAIN_1700S: Outfit = {
+  jacket: "#172554", vest: "#f8fafc", cravat: true, cuffs: "#fbbf24", pocketChain: true,
+  pants: "#0f172a", boots: INK, hat: "bicorn_navy", buttons: "#fbbf24", build: "adult",
+};
 
 // Era 4: 1800s Industrial Revolution
 export const INDUSTRIAL_BOSS_1800S: Outfit = {
   jacket: "#24252d", vest: "#78222b", pocketChain: true, buttons: "#e0c058",
   pants: "#2f313a", boots: INK, hat: "top_hat", moustache: "#2c1e18", build: "stout"
+};
+export const INDUSTRIAL_TYCOON_1800S: Outfit = {
+  jacket: "#18181b", vest: "#b91c1c", cravat: true, pocketChain: true,
+  pants: "#27272a", boots: INK, hat: "top_hat", moustache: "#27272a", build: "stout",
 };
 export const ENGINEER_1800S: Outfit = {
   jacket: "#594f45", vest: "#9c8770", leatherApron: true, pocketChain: true,
@@ -395,7 +404,7 @@ const drawHatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number,
     p.poly(body, null, ow);
     const [bx, by] = R([[cx, yb + u]])[0];
     p.ell(bx, by, 0.48 * W, 0.055 * HH, "#1d1b24", ow, 0, 360, (a * 180) / Math.PI);
-  } else if (o.hat === "helmet_plume") {
+  } else if (o.hat === "roman_helmet" || o.hat === "helmet_plume") {
     // Roman crested centurion helmet
     const yb = crown + 0.25 * HH;
     const helmet = R([[cx - 48 * u, yb], [cx - 36 * u, yb - 0.45 * HH], [cx + 36 * u, yb - 0.45 * HH], [cx + 48 * u, yb]]);
@@ -403,7 +412,7 @@ const drawHatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number,
     p.poly(helmet, null, ow);
     const plume = R([[cx - 10 * u, yb - 0.45 * HH], [cx, yb - 0.85 * HH], [cx + 10 * u, yb - 0.45 * HH]]);
     p.poly(plume, "#b8262a", ow * 0.9);
-  } else if (o.hat === "crown") {
+  } else if (o.hat === "crown_gold" || o.hat === "crown") {
     // Medieval royal gold crown
     const yb = crown + 0.18 * HH, ht = 0.38 * HH;
     const pts = R([
@@ -417,7 +426,7 @@ const drawHatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number,
     // Peasant drape hood
     const pts = R([[cx - 52 * u, hc + 20 * u], [cx - 48 * u, crown - 10 * u], [cx + 48 * u, crown - 10 * u], [cx + 52 * u, hc + 20 * u]]);
     p.poly(pts, "#5a4533", ow);
-  } else if (o.hat === "bicorn") {
+  } else if (o.hat === "bicorn_navy" || o.hat === "bicorn") {
     // 1700s Military bicorn
     const yb = crown + 0.20 * HH;
     const pts = R([[cx - 65 * u, yb], [cx - 30 * u, yb - 0.42 * HH], [cx + 30 * u, yb - 0.42 * HH], [cx + 65 * u, yb]]);

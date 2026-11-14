@@ -11,3 +11,4 @@ Quick checklist for `Gemini 3.8 Flash`:
 6. Run `short_qa.py` and `lint_project.py` ONLY with `C:\Users\Admin\AppData\Local\Programs\Python\Python312\python.exe`.
 7. Keep melodic music silent for `>= 65%` of the short; use scene-matched micro-Foley + expressive multi-voice Kokoro prosody.
 8. Inspect rendered JPEG stills of every shot visually before running `npm run render`, and never finish until `lint_project.py` prints `ALL LINT CHECKS PASSED`!
+9. Use the ElevenLabs skill for voice IDs, emotion tags, and voice_settings knowledge, but implement all ElevenLabs TTS synthesis exclusively in Python inside tools/voice_align.py (never in src/ or Node.js) so voice.wav, words.json, voice_env.json, build_soundtrack.py, and lint_project.py remain intact.
