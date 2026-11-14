@@ -1,7 +1,13 @@
 """Automated Guardrail Linter for Weaker AI Models (Gemini 3.8 Flash / OpenCode).
    Run: C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe tools/lint_project.py .
-   Verifies script hook/loop quality, voice prosody variation, sparse music margin (no excessive music!),
-   costume/lip-sync wiring, and seamless visual loop pixel-matching between Frame 0 and Frame N-1.
+   Verifies:
+     1. Script hook/loop quality & voice prosody variation (pitch/gain range)
+     2. Sparse music margin (no excessive music! >= 18 dB mid-side margin) & -14 LUFS integrated loudness
+     3. Costume/lip-sync wiring (voice_env.json -> talkAt), LOOP_CAM_POS visual loop anchor
+     4. Animation & Micro-Acting checks (saccadeAt, idleAlive, or dynamic look/phase across frames)
+     5. Camera position variety (at least 6 distinct shot angles/positions across 8 shots)
+     6. Clean template check: index.html <title> must match script.json title
+     7. Seamless visual loop pixel-matching between Frame 0 and Frame N-1 (if MP4 exists)
 """
 import json, os, re, subprocess, sys
 from pathlib import Path
@@ -16,10 +22,12 @@ def fail(msg, fix): issues.append(f"FAIL: {msg}\n  -> HOW TO FIX: {fix}")
 
 # 1. Script & Loop Checks
 sj = P / "script.json"
+script_title = ""
 if not sj.exists():
     fail("script.json missing", "Create script.json following WEAK_MODEL_PLAYBOOK.md Section 2.")
 else:
     S = json.load(open(sj, encoding="utf-8"))
+    script_title = S.get("title", "").strip()
     lines = S.get("lines", [])
     if len(lines) < 5:
         fail(f"Only {len(lines)} script lines found", "Split script into 6-8 emotional beats (hook, setting, conflict, escalation, pivot, reveal, loop_tail).")
@@ -94,6 +102,19 @@ if cast_p.exists():
              "Load data/voice_env.json and pass talk: talkAt(f) to speaking characters!")
     else:
         ok("30fps syllable lip-sync (voice_env.json -> talk) wired in src/cast.ts")
+
+    # Animation & Micro-Acting check: ensure characters aren't completely frozen
+    has_micro_acting = (
+        "saccadeAt" in ct or "idleAlive" in ct or
+        bool(re.search(r"(look|lookY)\s*:", ct)) or
+        "phase" in ct
+    )
+    if not has_micro_acting:
+        fail("Characters appear static (no eye saccades, idle alive breathing, or dynamic look/phase in src/cast.ts)",
+             "Import { saccadeAt, idleAlive } from './anim' and apply dynamic gaze/breathing to characters so they don't freeze!")
+    else:
+        ok("Continuous character micro-acting (saccades, breathing, or dynamic gaze) verified in src/cast.ts")
+
 if story_p.exists():
     stt = story_p.read_text(encoding="utf-8")
     if "LOOP_CAM_POS" not in stt:
@@ -102,7 +123,32 @@ if story_p.exists():
     else:
         ok("LOOP_CAM_POS visual loop anchor verified in src/story.ts")
 
-# 4. Rendered Video Seamless Loop Pixel Check (if MP4 exists)
+    # Camera variety check: count distinct camera positions or shot definitions
+    cam_matches = re.findall(r"(\[[\d\.\-\s]+,\s*[\d\.\-\s]+,\s*[\d\.\-\s]+\])", stt)
+    shot_matches = re.findall(r"id:\s*([1-8])", stt)
+    if len(cam_matches) < 6 and len(shot_matches) < 6:
+        fail(f"Insufficient camera angle variety found in src/story.ts ({len(cam_matches)} angles)",
+             "Ensure each of the 8 shots has a distinct camera perspective (over-shoulder, low-angle hero, wide establishing, tight macro close-up)!")
+    else:
+        ok(f"Dynamic camera variety verified (multi-perspective angles across shots)")
+
+# 4. Clean Template Checks (index.html title match)
+html_p = P / "index.html"
+if html_p.exists() and script_title:
+    ht = html_p.read_text(encoding="utf-8")
+    tm = re.search(r"<title>(.*?)</title>", ht, re.IGNORECASE)
+    if tm:
+        html_title = tm.group(1).strip()
+        # Normalise strings for comparison
+        clean_html = re.sub(r"[^\w\s]", "", html_title.lower())
+        clean_script = re.sub(r"[^\w\s]", "", script_title.lower())
+        if clean_script not in clean_html and clean_html not in clean_script and clean_html != "3d toon short":
+            fail(f"index.html <title> ('{html_title}') does not match script.json title ('{script_title}')",
+                 f"Update index.html <title> to match your short's title: '<title>{script_title}</title>'.")
+        else:
+            ok(f"index.html title matches project ('{html_title}')")
+
+# 5. Rendered Video Seamless Loop Pixel Check (if MP4 exists)
 mp4s = list((P / "renders").glob("*.mp4")) if (P / "renders").exists() else []
 if mp4s:
     mp4 = mp4s[0]

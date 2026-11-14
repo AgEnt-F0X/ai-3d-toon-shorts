@@ -1,0 +1,109 @@
+{
+  "title": "3D Toon Short",
+  "lead": 0.02,
+  "gap": 0.08,
+  "outro": 0.06,
+  "loop": true,
+  "sources": [
+    "Primary Historical Archive Citation"
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "beat": "hook",
+      "light": "day",
+      "emotion": "urgent_hook",
+      "voices": { "am_michael": 0.90, "am_puck": 0.10 },
+      "speed": 1.28,
+      "pitch_semi": 1.2,
+      "gain_db": 1.2,
+      "gap": 0.10,
+      "text": "He secretly left a two-inch gap holding up this building."
+    },
+    {
+      "id": 2,
+      "beat": "setting",
+      "light": "day",
+      "emotion": "rising_tension",
+      "voices": { "am_michael": 0.92, "am_puck": 0.08 },
+      "speed": 1.26,
+      "pitch_semi": 0.4,
+      "gain_db": 0.4,
+      "gap": 0.08,
+      "text": "When the city officials walked inside, their faces instantly turned purple with rage."
+    },
+    {
+      "id": 3,
+      "beat": "rage",
+      "light": "day",
+      "emotion": "character_shout",
+      "speaker": "boss",
+      "voices": { "am_fenrir": 0.92, "am_michael": 0.08 },
+      "speed": 1.24,
+      "pitch_semi": 2.2,
+      "gain_db": 2.0,
+      "gap": 0.10,
+      "text": "One wrong step and this entire ceiling collapses!"
+    },
+    {
+      "id": 4,
+      "beat": "build",
+      "light": "day",
+      "emotion": "ultimatum_sly",
+      "voices": { "am_michael": 0.90, "am_puck": 0.10 },
+      "speed": 1.28,
+      "pitch_semi": 0.2,
+      "gain_db": 0.4,
+      "gap": 0.10,
+      "text": "So they refused to pay a single penny until extra pillars were built."
+    },
+    {
+      "id": 5,
+      "beat": "flight",
+      "light": "day",
+      "emotion": "mock_triumph",
+      "voices": { "am_michael": 0.88, "am_puck": 0.12 },
+      "speed": 1.28,
+      "pitch_semi": 0.8,
+      "gain_db": 0.8,
+      "gap": 0.10,
+      "text": "The committee marched upstairs, stomped on the floorboards, and cheered in triumph."
+    },
+    {
+      "id": 6,
+      "beat": "pivot",
+      "light": "night",
+      "emotion": "intimate_reveal",
+      "voices": { "am_michael": 0.92, "am_onyx": 0.08 },
+      "speed": 1.20,
+      "pitch_semi": -0.8,
+      "gain_db": -0.4,
+      "gap": 0.10,
+      "text": "You see, hidden cantilever arches were carrying the entire room on their own,"
+    },
+    {
+      "id": 7,
+      "beat": "reveal",
+      "light": "golden",
+      "emotion": "sly_punch",
+      "voices": { "am_michael": 0.90, "am_puck": 0.10 },
+      "speed": 1.25,
+      "pitch_semi": 0.6,
+      "gain_db": 0.8,
+      "gap": 0.08,
+      "text": "so he stopped every new column two inches short of the timber,"
+    },
+    {
+      "id": 8,
+      "beat": "loop_tail",
+      "light": "golden",
+      "emotion": "loop_connector",
+      "voices": { "am_michael": 0.88, "am_puck": 0.12 },
+      "speed": 1.26,
+      "pitch_semi": 1.0,
+      "gain_db": 1.0,
+      "gap": 0.0,
+      "text": "leaving crowds still gathering underneath just because"
+    }
+  ]
+}

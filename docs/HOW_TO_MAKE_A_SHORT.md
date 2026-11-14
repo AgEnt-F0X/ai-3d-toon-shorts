@@ -47,17 +47,14 @@ Copy the script template from `skills/ricks-3d-toon-shorts/templates/` and fill 
 ## Step 2: Copy the Project Template
 
 ```powershell
-# Copy wren-pillars-short as your starting template
-Copy-Item -Recurse "shorts/wren-pillars-short" "shorts/YOUR-SHORT-NAME"
+# Copy the clean short-starter template (contains anim.ts, multi-era wardrobe & props3d kit)
+Copy-Item -Recurse "skills/ricks-3d-toon-shorts/templates/short-starter" "shorts/YOUR-SHORT-NAME"
 cd "shorts/YOUR-SHORT-NAME"
 
-# Remove generated data (will be regenerated)
-Remove-Item data/voice.wav, data/mix.wav, data/words.json, data/lines.json, data/voice_env.json -ErrorAction SilentlyContinue
-Remove-Item renders/* -ErrorAction SilentlyContinue
-Remove-Item review/*.jpg, review/*.png -Recurse -ErrorAction SilentlyContinue
-Remove-Item dist/bundle.js -ErrorAction SilentlyContinue
-
 # Update package.json name and render filename
+# Update script.json with your new 8-beat script
+# Update index.html <title> to match your short's title
+```
 # Update script.json with your new script
 ```
 

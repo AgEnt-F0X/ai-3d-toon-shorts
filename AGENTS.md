@@ -3,8 +3,9 @@
 When asked to build an animated story short, RicksClips-style 3D/2D cartoon short, or faceless vertical video in this workspace:
 
 ## 1. Activate Skill & Read Playbook First
-- Load and follow `.agents/skills/ricks-3d-toon-shorts/SKILL.md` and **`.agents/skills/ricks-3d-toon-shorts/WEAK_MODEL_PLAYBOOK.md`** in full before writing a single line of script or code.
-- Use `wren-pillars-short/` in this workspace as your proven, working gold-standard reference project!
+- Load and follow `skills/ricks-3d-toon-shorts/SKILL.md` and **`skills/ricks-3d-toon-shorts/WEAK_MODEL_PLAYBOOK.md`** in full before writing a single line of script or code.
+- Start new projects by copying `skills/ricks-3d-toon-shorts/templates/short-starter/` (which has `src/anim.ts`, multi-era wardrobe in `src/toon.ts`, and 16+ 3D parametric builders in `src/props3d.ts` pre-wired).
+- Use `shorts/wren-pillars-short/` and `shorts/balloon-sheep-short/` in this workspace as your proven, working reference projects!
 
 ## 2. Exact Windows Tool & Python Paths (Never Guess!)
 - **TTS + Whisper + SciPy DSP (`voice_align.py`, `build_soundtrack.py`):**

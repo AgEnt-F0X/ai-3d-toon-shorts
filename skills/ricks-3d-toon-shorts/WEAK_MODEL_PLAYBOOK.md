@@ -18,12 +18,14 @@ On this computer, **two** Python environments exist. Always invoke them by full 
 | **3D Bundler & WebGL Capture** | `npm run check`, `node tools/capture.mjs stills ...`, `npm run render` | Uses `esbuild` (`0.3s`, `1.5 MB`) + Chrome ANGLE GPU (`C:/Program Files/Google/Chrome/Application/chrome.exe`). **Never** use Remotion webpack (copies 1.3 GB to `%TEMP%` and crashes `C:`). |
 
 **Fastest way to start a new video project:**
-Copy `C:\Users\Admin\Videos\faceless-shorts-skill\wren-pillars-short` to `C:\Users\Admin\Videos\faceless-shorts-skill\<new-short-name>` (excluding `renders/` and `review/`), reuse `node_modules` (or run `npm install`), and edit ONLY:
-1. `SCRIPT.md` + `script.json` (the story & emotional voice recipe)
-2. `audio/build_soundtrack.py` (the sparse mood pad + scene-specific micro-Foley cues)
-3. `src/toon.ts` (period outfits & props for your characters)
-4. `src/props3d.ts` + `src/world.ts` (your 3D set pieces)
-5. `src/story.ts` + `src/cast.ts` (your 8-shot timeline, camera coordinates & character acting)
+Copy `C:\Users\Admin\Videos\faceless-shorts-skill\skills\ricks-3d-toon-shorts\templates\short-starter` to `C:\Users\Admin\Videos\faceless-shorts-skill\shorts\<new-short-name>`, reuse `node_modules` (or run `npm install`), and edit:
+1. `script.json` (the 8-beat story & emotional voice recipe)
+2. `index.html` (<title> matching script.json title)
+3. `src/anim.ts` (import ready-made springImpulse, idleAlive, saccadeAt, applyBuoyancy)
+4. `src/toon.ts` (pick from 12+ multi-era outfits & 15+ articulated props)
+5. `src/props3d.ts` + `src/world.ts` (assemble from 16+ parametric 3D set pieces)
+6. `src/story.ts` + `src/cast.ts` (your 8-shot camera angles & character micro-acting)
+7. `audio/build_soundtrack.py` (sparse pad + scene-specific micro-Foley cues)
 
 ---
 
