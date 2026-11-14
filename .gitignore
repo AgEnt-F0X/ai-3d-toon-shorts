@@ -2,6 +2,12 @@
 #  AI 3D Toon Shorts — .gitignore
 # =============================================================
 
+# ----- Environment & Keys -----
+.env
+.env.*
+.env.local
+*.env
+
 # ----- Node -----
 node_modules/
 dist/
