@@ -15,8 +15,11 @@ When asked to build an animated story short, RicksClips-style 3D/2D cartoon shor
   *(Never import `scipy` inside Python 3.12; always use `.faceless-shorts\venv` for `scipy`/`kokoro`/`faster_whisper`.)*
 - **3D WebGL Bundling & Capture:**
   Use `esbuild` + `node tools/capture.mjs` (Chrome ANGLE GPU). Never use Remotion webpack bundles on `C:` (each copies `1.3 GB` into `%TEMP%`).
-- **ElevenLabs Skill & TTS Synthesis:**
-  Use the ElevenLabs skill for voice IDs, emotion tags, and voice_settings knowledge, but implement all ElevenLabs TTS synthesis exclusively in Python inside tools/voice_align.py (never in src/ or Node.js) so voice.wav, words.json, voice_env.json, build_soundtrack.py, and lint_project.py remain intact.
+- **3-Tier TTS Synthesis Stack in `tools/voice_align.py`:**
+  1. **Google Colab VoiceStudio ($0 Cloud GPU):** If `COLAB_VOICE_URL` is set in `.env` (e.g. from `notebooks/VoiceStudio_Colab_TTS.ipynb`), `voice_align.py` automatically synthesizes speech on the free cloud T4 GPU using OmniVoice / CosyVoice. Full setup: `docs/COLAB_VOICE_SETUP.md`.
+  2. **ElevenLabs:** If `ELEVENLABS_API_KEY` is present in `.env`, synthesizes via ElevenLabs REST API.
+  3. **Local Kokoro TTS ($0 Offline Fallback):** If neither is configured, automatically falls back to local `kokoro-onnx` on CPU using multi-voice blends (`am_puck`, `am_michael`, `am_fenrir`, `am_echo`).
+  Implement all TTS synthesis exclusively inside `tools/voice_align.py` so `voice.wav`, `words.json`, `voice_env.json`, `build_soundtrack.py`, and `lint_project.py` remain intact.
 
 ## 3. Non-Negotiable Creative & Technical Guardrails
 1. **Hook & Seamless Loop:** Sentence 1 must hook in the first 6 words with a concrete paradox (`0.00 s`). Sentence 8 must end on an open connector (`"...just because"`, `"...wondering why"`) that grammatically continues into Sentence 1 while the camera glides back to `LOOP_CAM_POS` (Frame `0`). Never use vague idioms like *"loses the fight"*—state concrete stakes (money, survival, law).

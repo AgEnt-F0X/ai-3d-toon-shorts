@@ -15,26 +15,27 @@ from faster_whisper import WhisperModel
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Load .env / .env.local from project root or parent if ELEVENLABS_API_KEY not in env
-if not os.environ.get("ELEVENLABS_API_KEY"):
-    for env_cand in [ROOT / ".env", ROOT / ".env.local", ROOT.parent / ".env", ROOT.parent.parent / ".env"]:
-        if env_cand.exists():
-            try:
-                from dotenv import load_dotenv
-                load_dotenv(env_cand)
-            except Exception:
-                for line in env_cand.read_text(encoding="utf-8").splitlines():
-                    line = line.strip()
-                    if line and not line.startswith("#") and "=" in line:
-                        k, v = line.split("=", 1)
-                        os.environ.setdefault(k.strip(), v.strip().strip("'\""))
-            if os.environ.get("ELEVENLABS_API_KEY"):
-                break
+# Load .env / .env.local from project root or parent
+for env_cand in [ROOT / ".env", ROOT / ".env.local", ROOT.parent / ".env", ROOT.parent.parent / ".env"]:
+    if env_cand.exists():
+        try:
+            from dotenv import load_dotenv
+            load_dotenv(env_cand)
+        except Exception:
+            for line in env_cand.read_text(encoding="utf-8").splitlines():
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    k, v = line.split("=", 1)
+                    os.environ.setdefault(k.strip(), v.strip().strip("'\""))
 
 HOME = Path(os.environ.get("FACELESS_HOME", Path.home() / ".faceless-shorts"))
 KDIR = HOME / "kokoro"
 SR_TTS = 24000
 SR_OUT = 48000
+
+COLAB_URL = os.environ.get("COLAB_VOICE_URL") or os.environ.get("VOICESTUDIO_URL", "")
+COLAB_KEY = os.environ.get("COLAB_VOICE_KEY") or os.environ.get("OMNIVOICE_API_KEY", "colab_voice")
+COLAB_MODEL = os.environ.get("COLAB_VOICE_MODEL", "omnivoice")
 
 ELEVEN_API_KEY = os.environ.get("ELEVENLABS_API_KEY", "").strip()
 ELEVEN_MODEL = os.environ.get("ELEVENLABS_MODEL", "eleven_v4")
@@ -93,6 +94,46 @@ def shape_emotion_envelope(x, emotion):
     else:
         env = np.ones(n)
     return x * env
+
+def synth_line_colab(colab_url, colab_key, ln, model="omnivoice"):
+    """Synthesize line via Google Colab GPU (VoiceStudio / OmniVoice)."""
+    import urllib.request, json, io
+    url = colab_url.rstrip("/")
+    if not url.startswith("http"):
+        url = f"https://{url}"
+    endpoint = f"{url}/v1/audio/speech"
+    raw_spd = float(ln.get("speed", 1.12))
+    spd = float(np.clip(raw_spd, 0.5, 2.0))
+    payload = {
+        "input": ln["text"],
+        "model": ln.get("colab_model", model),
+        "response_format": "wav",
+        "speed": spd,
+    }
+    headers = {
+        "Content-Type": "application/json",
+        "User-Agent": "Mozilla/5.0",
+    }
+    if colab_key:
+        headers["Authorization"] = f"Bearer {colab_key}"
+    req = urllib.request.Request(endpoint, data=json.dumps(payload).encode("utf-8"), headers=headers)
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        audio_bytes = resp.read()
+    sr, data = wavfile.read(io.BytesIO(audio_bytes))
+    if data.ndim > 1:
+        data = data.mean(axis=1)
+    if data.dtype == np.int16:
+        x = data.astype(np.float64) / 32768.0
+    elif data.dtype == np.int32:
+        x = data.astype(np.float64) / 2147483648.0
+    else:
+        x = data.astype(np.float64)
+    if sr != SR_TTS:
+        q = 1000
+        p = max(1, int(round(q * SR_TTS / sr)))
+        g = gcd(p, q)
+        x = signal.resample_poly(x, p // g, q // g)
+    return trim(x)
 
 def synth_line_elevenlabs(client, ln, prev_text, next_text, use_tags=True):
     speaker = ln.get("speaker", "narrator").lower()
@@ -157,8 +198,11 @@ def main():
     raw_lines = S["lines"]
     n_lines = len(raw_lines)
 
-    use_eleven = bool(ELEVEN_API_KEY)
-    if use_eleven:
+    use_colab = bool(COLAB_URL)
+    use_eleven = bool(ELEVEN_API_KEY) and not use_colab
+    if use_colab:
+        print(f"Using Google Colab VoiceStudio GPU ({COLAB_URL} | {COLAB_MODEL})...", flush=True)
+    elif use_eleven:
         from elevenlabs.client import ElevenLabs
         el_client = ElevenLabs(api_key=ELEVEN_API_KEY)
         print(f"Using ElevenLabs TTS ({ELEVEN_MODEL}) with native emotion & loop stitching...", flush=True)
@@ -166,7 +210,7 @@ def main():
         from kokoro_onnx import Kokoro
         k = Kokoro(str(KDIR / "kokoro-v1.0.onnx"), str(KDIR / "voices-v1.0.bin"))
         vbank = np.load(str(KDIR / "voices-v1.0.bin"))
-        print("ELEVENLABS_API_KEY not set -> Falling back to local Kokoro TTS...", flush=True)
+        print("COLAB_VOICE_URL / ELEVENLABS_API_KEY not set -> Falling back to local Kokoro TTS...", flush=True)
 
     has_slots = all("target_slot" in ln for ln in raw_lines)
     lines = []
@@ -182,7 +226,9 @@ def main():
         prev_txt = raw_lines[i - 1]["text"] if i > 0 else None
         next_txt = raw_lines[(i + 1) % n_lines]["text"]
 
-        if use_eleven:
+        if use_colab:
+            x = synth_line_colab(COLAB_URL, COLAB_KEY, ln, COLAB_MODEL)
+        elif use_eleven:
             x = synth_line_elevenlabs(el_client, ln, prev_txt, next_txt)
         else:
             weights = ln.get("voices", {"am_michael": 1.0})

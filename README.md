@@ -10,6 +10,7 @@
 |-------|-------|---------|----------|-------------|
 | 🐑 [The Sheep That Tested The Sky](shorts/balloon-sheep-short/README.md) | France sent a sheep to space to test if sky air was lethal (1783) | Antigravity Gemini | 22.9 s | [Watch MP4](shorts/balloon-sheep-short/renders/balloon-sheep-short.mp4) |
 | 🏛️ [The Pillars That Hold Up Nothing](shorts/wren-pillars-short/README.md) | Sir Christopher Wren's decorative pillars that carry zero load (1689) | Traycer Carbon Gemini | ~38 s | [Watch MP4](shorts/wren-pillars-short/renders/wren-pillars.mp4) |
+| 🌉 [The Bridge That Whistled](shorts/bridge-whistle-short/README.md) | 60 soldiers marched in step whistling until mechanical resonance collapsed Broughton bridge (1831) | Antigravity Gemini | 32.8 s | [Watch MP4](shorts/bridge-whistle-short/renders/bridge-whistle.mp4) |
 
 > **📺 Video renders** are tracked directly in this repository using **Git LFS** (~58 MB total). See [docs/RENDERS.md](docs/RENDERS.md) for full technical breakdown and reproduction instructions.
 
@@ -61,21 +62,25 @@ postprocessing (Three.js)  →  Bloom, DOF, ink outline, colour grade
 │   │   ├── package.json
 │   │   └── tsconfig.json
 │   │
-│   └── wren-pillars-short/          ← 🏛️ Traycer Carbon Gemini (Nov 2026)
-│       ├── README.md
-│       ├── SCRIPT.md
-│       ├── script.json
-│       ├── src/
-│       ├── tools/
-│       ├── data/
-│       ├── audio/
+│   ├── wren-pillars-short/          ← 🏛️ Traycer Carbon Gemini (Nov 2026)
+│   │   ├── README.md
+│   │   ├── SCRIPT.md
+│   │   ├── script.json
+│   │   └── ...
+│   │
+│   └── bridge-whistle-short/        ← 🌉 Antigravity Gemini (Nov 2026)
 │       ├── index.html
-│       ├── package.json
-│       └── tsconfig.json
+│       ├── script.json
+│       ├── renders/bridge-whistle.mp4
+│       └── ...
+│
+├── notebooks/
+│   └── VoiceStudio_Colab_TTS.ipynb  ← 🎙️ 1-Click Free Google Colab GPU Voice Server
 │
 └── docs/
     ├── PIPELINE.md                  ← Full 5-layer pipeline explanation
     ├── HOW_TO_MAKE_A_SHORT.md       ← Step-by-step guide for new shorts
+    ├── COLAB_VOICE_SETUP.md         ← $0 Free Google Colab GPU voiceover setup guide
     ├── TOOLS_SETUP.md               ← Python envs, Node, ffmpeg, Chrome setup
     └── RENDERS.md                   ← Where to download the rendered MP4s
 ```
@@ -94,6 +99,13 @@ cd ai-3d-toon-shorts
 ### 2. Set up tools
 
 See **[docs/TOOLS_SETUP.md](docs/TOOLS_SETUP.md)** for full setup (Python envs, Node, ffmpeg, Chrome).
+
+### 🎙️ Voiceover Options ($0 Free GPU, ElevenLabs, or Local CPU)
+
+The pipeline supports a flexible 3-tier synthesis stack in `tools/voice_align.py`:
+1. **Google Colab GPU ($0 Free Cloud T4):** Run [notebooks/VoiceStudio_Colab_TTS.ipynb](notebooks/VoiceStudio_Colab_TTS.ipynb) on a free Google Colab T4 GPU (powered by VoiceStudio / OmniVoice). Set `COLAB_VOICE_URL=https://xyz.trycloudflare.com` in `.env` and `voice_align.py` synthesizes on cloud GPU automatically! Complete guide: **[docs/COLAB_VOICE_SETUP.md](docs/COLAB_VOICE_SETUP.md)**.
+2. **ElevenLabs:** Set `ELEVENLABS_API_KEY` in `.env` for ElevenLabs v4/v3 emotional narration.
+3. **Local Kokoro ($0 Offline CPU Fallback):** If no remote URL or API key is set, the pipeline automatically falls back to local `kokoro-onnx` on CPU using multi-voice blends (`am_puck`, `am_michael`, `am_fenrir`, `am_echo`).
 
 ### 3. Build a short
 
