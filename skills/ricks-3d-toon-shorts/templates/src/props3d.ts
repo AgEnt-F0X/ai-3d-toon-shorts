@@ -10,7 +10,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { twoTone } from "./shade";
-import { ctex } from "./paint";
+import { ctex, planksHD, beamHD, stoneHD, chainHD, water, bed, grassHD, rep } from "./paint";
 import { NOINK } from "./ink";
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
@@ -503,3 +503,266 @@ export async function loadCC0Glb(url: string, targetHeight: number): Promise<THR
     return null;
   }
 }
+
+export type BridgeRig = {
+  group: THREE.Group;
+  deckSegs: THREE.Group[];
+  chainMarkers: { mesh: THREE.Mesh; z: number; side: number }[];
+  rods: { mesh: THREE.Mesh; z: number; side: number }[];
+  boltWhole: THREE.Mesh;
+  boltHalfA: THREE.Mesh;
+  boltHalfB: THREE.Mesh;
+  whipChain: THREE.Group;
+  resonanceWave: THREE.Mesh[];
+};
+
+/** 1. Complete 1831 Broughton Suspension Bridge Rig (Articulated 16-segment deck, stone towers, chains & shearable bolt). */
+export function buildSuspensionBridge(): BridgeRig {
+  const group = new THREE.Group();
+  const mTower = twoTone(new THREE.MeshLambertMaterial({ map: stoneHD("towerHD") }));
+  const mCap = twoTone(new THREE.MeshLambertMaterial({ map: stoneHD("tstoneHD") }));
+  const mPlanks = twoTone(new THREE.MeshLambertMaterial({ map: rep(planksHD(), 1, 1) }));
+  const mBeam = twoTone(new THREE.MeshLambertMaterial({ map: rep(beamHD(), 1, 1) }));
+  const mIron = twoTone(new THREE.MeshLambertMaterial({ color: "#3b4252", map: chainHD() }));
+  const mBolt = twoTone(new THREE.MeshLambertMaterial({ color: "#64748b" }));
+  const mBrass = twoTone(new THREE.MeshLambertMaterial({ color: "#eab308" }));
+  const mHdrCyan = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.35, 2.4, 3.5), fog: false });
+  const mHdrGold = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.4, 2.2, 0.35), fog: false });
+
+  // Twin Masonry Pier Towers at z = -12 and z = +12
+  for (const tz of [-12, 12]) {
+    for (const sx of [-2.25, 2.25]) {
+      const col = new THREE.Mesh(new THREE.BoxGeometry(1.15, 6.8, 1.35), mTower);
+      col.position.set(sx, 2.2, tz);
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.42, 1.55), mCap);
+      cap.position.set(sx, 5.7, tz);
+      const saddle = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.35, 12), mIron);
+      saddle.position.set(sx, 6.05, tz);
+      group.add(col, cap, saddle);
+    }
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.85, 1.45), mCap);
+    lintel.position.set(0, 5.15, tz);
+    group.add(lintel);
+  }
+
+  // Stone Anchor Blocks at z = -16.5 and z = +16.5
+  for (const az of [-16.5, 16.5]) {
+    for (const sx of [-2.15, 2.15]) {
+      const anc = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.4, 1.6), mCap);
+      anc.position.set(sx, 0.5, az);
+      group.add(anc);
+    }
+  }
+
+  // 16 Articulated Timber Deck Segments across z = -11.25 .. +11.25 (each 1.5m long, 3.8m wide)
+  const deckSegs: THREE.Group[] = [];
+  for (let i = 0; i < 16; i++) {
+    const zc = -11.25 + i * 1.5;
+    const seg = new THREE.Group();
+    seg.position.set(0, 0.85, zc);
+
+    const road = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.16, 1.48), mPlanks);
+    seg.add(road);
+
+    for (const sx of [-1.92, 1.92]) {
+      const curb = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.28, 1.48), mBeam);
+      curb.position.set(sx, 0.12, 0);
+      const topRail = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.10, 1.50), mBeam);
+      topRail.position.set(sx, 1.05, 0);
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.95, 0.10), mBeam);
+      post.position.set(sx, 0.55, 0);
+      seg.add(curb, topRail, post);
+    }
+    group.add(seg);
+    deckSegs.push(seg);
+  }
+
+  // Catenary Chain Links & Vertical Suspender Rods (updated per-frame in world.ts)
+  const chainMarkers: { mesh: THREE.Mesh; z: number; side: number }[] = [];
+  const rods: { mesh: THREE.Mesh; z: number; side: number }[] = [];
+  const resonanceWave: THREE.Mesh[] = [];
+
+  for (const side of [-2.15, 2.15]) {
+    for (let i = 0; i < 16; i++) {
+      const zc = -11.25 + i * 1.5;
+      const link = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 1.58, 8), mIron);
+      link.rotation.x = Math.PI / 2;
+      group.add(link);
+      chainMarkers.push({ mesh: link, z: zc, side });
+
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.0, 6), mIron);
+      group.add(rod);
+      rods.push({ mesh: rod, z: zc, side });
+
+      // Night-Blue Shot 6 Glowing HDR Resonance Node along the chain
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), i % 2 === 0 ? mHdrGold : mHdrCyan);
+      orb.layers.set(NOINK);
+      orb.visible = false;
+      group.add(orb);
+      resonanceWave.push(orb);
+    }
+    // Backstay chains from tower top (z = +-12, y = 6.0) down to anchor block (z = +-16.5, y = 1.1)
+    for (const dir of [-1, 1]) {
+      if (side < 0 && dir < 0) continue; // Near-left backstay is our WhipChain that snaps in Shot 5!
+      const bs = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 6.7, 8), mIron);
+      bs.position.set(side, 3.55, dir * 14.25);
+      bs.rotation.x = dir * 0.74;
+      group.add(bs);
+    }
+  }
+
+  // Near-left backstay WhipChain + Hero Anchor Bolt at (-2.15, 1.15, -16.2)
+  const whipChain = new THREE.Group();
+  whipChain.position.set(-2.15, 6.0, -12.0);
+  const whipBar = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 6.7, 8), mIron);
+  whipBar.position.set(0, -2.45, -2.25);
+  whipBar.rotation.x = -0.74;
+  whipChain.add(whipBar);
+  group.add(whipChain);
+
+  const boltWhole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.65, 12), mBrass);
+  boltWhole.position.set(-2.15, 1.25, -16.1);
+  boltWhole.rotation.z = Math.PI / 2;
+
+  const boltHalfA = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.34, 12), mBrass);
+  const boltHalfB = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.34, 12), mBolt);
+  boltHalfA.visible = boltHalfB.visible = false;
+  group.add(boltWhole, boltHalfA, boltHalfB);
+
+  group.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (m.isMesh && m.layers.mask !== (1 << NOINK)) {
+      m.castShadow = true; m.receiveShadow = true;
+    }
+  });
+
+  return { group, deckSegs, chainMarkers, rods, boltWhole, boltHalfA, boltHalfB, whipChain, resonanceWave };
+}
+
+/** 2. River Irwell Water Channel, Stone Quays, Sloped Grass Banks & Expanding Foam Splash Rings. */
+export function buildRiverChannel(): { group: THREE.Group; waterMesh: THREE.Mesh; splashRings: THREE.Mesh[] } {
+  const group = new THREE.Group();
+  const mWater = twoTone(new THREE.MeshLambertMaterial({ map: rep(water(), 18, 18) }));
+  const mBed = twoTone(new THREE.MeshLambertMaterial({ map: rep(bed(), 16, 16) }));
+  const mGrass = twoTone(new THREE.MeshLambertMaterial({ map: rep(grassHD(), 30, 30) }));
+  const mWall = twoTone(new THREE.MeshLambertMaterial({ map: rep(stoneHD("wallHD"), 8, 2) }));
+  const mCobble = twoTone(new THREE.MeshLambertMaterial({ map: rep(stoneHD("copeHD"), 12, 12) }));
+
+  // River water plane at y = -1.10 & riverbed at y = -1.65
+  const waterMesh = new THREE.Mesh(new THREE.PlaneGeometry(240, 24), mWater);
+  waterMesh.rotation.x = -Math.PI / 2;
+  waterMesh.position.set(0, -1.10, 0);
+  waterMesh.receiveShadow = true;
+
+  const bedMesh = new THREE.Mesh(new THREE.PlaneGeometry(240, 24), mBed);
+  bedMesh.rotation.x = -Math.PI / 2;
+  bedMesh.position.set(0, -1.65, 0);
+  group.add(waterMesh, bedMesh);
+
+  // North & South Stone Quay Retaining Walls (z = -12 and z = +12) + Approach Roads + Grass Banks
+  for (const dir of [-1, 1]) {
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(220, 2.2, 1.2), mWall);
+    wall.position.set(0, -0.2, dir * 12.4);
+    const bank = new THREE.Mesh(new THREE.PlaneGeometry(240, 120), mGrass);
+    bank.rotation.x = -Math.PI / 2;
+    bank.position.set(0, 0.0, dir * 72);
+    const road = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.08, 95), mCobble);
+    road.position.set(0, 0.02, dir * 59.5);
+    wall.receiveShadow = bank.receiveShadow = road.receiveShadow = true;
+    group.add(wall, bank, road);
+  }
+
+  // 5 Expanding White Water Splash Foam Rings (on NOINK layer for Shot 5 & 7)
+  const splashRings: THREE.Mesh[] = [];
+  const mFoam = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.85, depthWrite: false, fog: false });
+  for (let i = 0; i < 5; i++) {
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.58, 24), mFoam.clone());
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set((i % 2 === 0 ? -0.45 : 0.45) * (i * 0.4), -1.06, -9.5 + i * 1.8);
+    ring.layers.set(NOINK);
+    ring.visible = false;
+    group.add(ring);
+    splashRings.push(ring);
+  }
+
+  return { group, waterMesh, splashRings };
+}
+
+/** 3. Shot 6 ('You see,') Playground Swing Visual Metaphor Prop + Glowing HDR Push Arrow. */
+export function buildPlaygroundSwing(): { group: THREE.Group; pivot: THREE.Group; pushArrow: THREE.Mesh } {
+  const group = new THREE.Group();
+  const mWood = twoTone(new THREE.MeshLambertMaterial({ color: "#b47842" }));
+  const mIron = twoTone(new THREE.MeshLambertMaterial({ color: "#475569" }));
+  const mHdrGold = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.5, 2.3, 0.4), fog: false });
+
+  // A-Frame Posts + Crossbar at y = 2.55
+  for (const sx of [-0.95, 0.95]) {
+    for (const sz of [-0.65, 0.65]) {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 2.7, 10), mWood);
+      leg.position.set(sx, 1.3, sz * 0.5);
+      leg.rotation.x = sz * 0.25;
+      group.add(leg);
+    }
+  }
+  const topBar = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.2, 10), mIron);
+  topBar.rotation.z = Math.PI / 2;
+  topBar.position.set(0, 2.55, 0);
+  group.add(topBar);
+
+  // Swinging Pivot (rotates around X in Shot 6)
+  const pivot = new THREE.Group();
+  pivot.position.set(0, 2.55, 0);
+  for (const sx of [-0.32, 0.32]) {
+    const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.75, 8), mIron);
+    chain.position.set(sx, -0.88, 0);
+    pivot.add(chain);
+  }
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.06, 0.32), mWood);
+  seat.position.set(0, -1.75, 0);
+  pivot.add(seat);
+  group.add(pivot);
+
+  // Glowing HDR Gold Resonance Push Arrow right behind the swing seat!
+  const pushArrow = new THREE.Mesh(new THREE.ConeGeometry(0.20, 0.55, 4), mHdrGold);
+  pushArrow.rotation.x = Math.PI / 2;
+  pushArrow.position.set(0, 0.85, -0.85);
+  pushArrow.layers.set(NOINK);
+  group.add(pushArrow);
+
+  group.visible = false;
+  return { group, pivot, pushArrow };
+}
+
+/** 4. Shot 7 ('nailed up a warning sign') Wooden 'BREAK STEP' Signpost + Animated Iron Nail. */
+export function buildWarningSignPost(x = 1.35, z = -13.2): { group: THREE.Group; nail: THREE.Mesh; board: THREE.Mesh } {
+  const group = new THREE.Group();
+  const mPost = twoTone(new THREE.MeshLambertMaterial({ color: "#78492a" }));
+  const mIron = twoTone(new THREE.MeshLambertMaterial({ color: "#e2e8f0" }));
+
+  const signTex = ctex("break_step_sign", 512, 320, (ctx) => {
+    ctx.fillStyle = "#f3e5c8"; ctx.fillRect(0, 0, 512, 320);
+    ctx.strokeStyle = "#4a2c18"; ctx.lineWidth = 18; ctx.strokeRect(9, 9, 494, 302);
+    ctx.fillStyle = "#991b1b"; ctx.font = "900 54px 'Arial Black', sans-serif";
+    ctx.textAlign = "center"; ctx.fillText("WAR OFFICE", 256, 86);
+    ctx.fillStyle = "#1e1b18"; ctx.font = "900 66px 'Arial Black', sans-serif";
+    ctx.fillText("BREAK STEP", 256, 178);
+    ctx.font = "900 48px 'Arial Black', sans-serif";
+    ctx.fillText("ON BRIDGES", 256, 252);
+  });
+  const mSign = twoTone(new THREE.MeshLambertMaterial({ map: signTex }));
+
+  const post = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.25, 0.16), mPost);
+  post.position.y = 1.125;
+  const board = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.72, 0.08), mSign);
+  board.position.set(0, 1.75, 0.10);
+  const nail = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.02, 0.22, 8), mIron);
+  nail.rotation.x = Math.PI / 2;
+  nail.position.set(0, 1.75, 0.22);
+
+  post.castShadow = board.castShadow = true;
+  group.add(post, board, nail);
+  group.position.set(x, 0, z);
+  group.visible = false;
+  return { group, nail, board };
+}
+export const buildWarningSign = buildWarningSignPost;

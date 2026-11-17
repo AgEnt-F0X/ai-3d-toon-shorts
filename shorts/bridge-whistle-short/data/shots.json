@@ -1,0 +1,10 @@
+[
+  { "id": 1, "beat": "hook", "f0": 0, "f1": 119, "dur": 119, "light": "day" },
+  { "id": 2, "beat": "setting", "f0": 119, "f1": 258, "dur": 139, "light": "day" },
+  { "id": 3, "beat": "rage", "f0": 258, "f1": 322, "dur": 64, "light": "day" },
+  { "id": 4, "beat": "build", "f0": 322, "f1": 430, "dur": 108, "light": "day" },
+  { "id": 5, "beat": "flight", "f0": 430, "f1": 573, "dur": 143, "light": "day" },
+  { "id": 6, "beat": "pivot", "f0": 573, "f1": 706, "dur": 133, "light": "night" },
+  { "id": 7, "beat": "reveal", "f0": 706, "f1": 844, "dur": 138, "light": "golden" },
+  { "id": 8, "beat": "loop_tail", "f0": 844, "f1": 946, "dur": 102, "light": "golden" }
+]

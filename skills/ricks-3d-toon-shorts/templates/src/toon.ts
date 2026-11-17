@@ -24,12 +24,14 @@ export type HatKind =
   | "wren_wig_tricorn" | "mayor_wig_hat" | "alderman_hat" | "mason_cap" | "cap" | "hair"
   | "crown_gold" | "roman_helmet" | "bicorn_navy" | "top_hat" | "officer_cap"
   | "helmet_plume" | "crown" | "hood" | "bicorn" | "bowler_hat"
+  | "shako_1831" | "officer_bicorn"
   | null;
 
 export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: HatKind;
   vest?: string; cravat?: boolean; cuffs?: string; pocketChain?: boolean;
   ermineFur?: boolean; goldCollar?: boolean; leatherApron?: boolean; cameraStrap?: boolean;
+  crossBelt?: boolean; goldEpaulettes?: boolean;
   togaSash?: string; armorPlate?: string; medalRibbon?: string;
   buttons?: string; moustache?: string; cap?: string; hair?: string; build?: Build;
 };
@@ -98,6 +100,24 @@ export const SOLDIER_1700S: Outfit = {
 export const NAVAL_CAPTAIN_1700S: Outfit = {
   jacket: "#172554", vest: "#f8fafc", cravat: true, cuffs: "#fbbf24", pocketChain: true,
   pants: "#0f172a", boots: INK, hat: "bicorn_navy", buttons: "#fbbf24", build: "adult",
+};
+
+// 1831 British Military (Broughton Bridge Era)
+export const REDCOAT_SOLDIER: Outfit = {
+  jacket: "#c8282e", vest: "#f5efe0", cravat: true, cuffs: "#f5efe0",
+  crossBelt: true, pants: "#23293a", boots: INK, hat: "shako_1831", buttons: "#f2ca52", build: "adult",
+};
+
+export const REDCOAT_SERGEANT: Outfit = {
+  jacket: "#b81d24", vest: "#f5efe0", cravat: true, cuffs: "#f2ca52",
+  crossBelt: true, goldEpaulettes: true, pants: "#1e2333", boots: INK,
+  hat: "shako_1831", buttons: "#f2ca52", moustache: "#3b2416", build: "stout",
+};
+
+export const BRITISH_OFFICER: Outfit = {
+  jacket: "#1c2d4f", vest: "#f5efe0", cravat: true, cuffs: "#f2ca52",
+  goldEpaulettes: true, pocketChain: true, pants: "#242836", boots: INK,
+  hat: "officer_bicorn", buttons: "#f2ca52", build: "adult",
 };
 
 // Era 4: 1800s Industrial Revolution
@@ -470,6 +490,33 @@ const drawHatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number,
       const s = facing || 1, [px, py] = R([[cx + s * 6 * u, cut + 1.5 * u]])[0];
       p.ell(px, py, 32 * u, 0.06 * HH, shade(col, 0.8), ow, 0, 180, (a * 180) / Math.PI);
     }
+  } else if (o.hat === "shako_1831") {
+    // 1831 British Bell-Topped Shako with brass diamond plate & red-white plume
+    const yb = crown + 0.20 * HH, ht = 0.56 * HH, wb = 0.34 * W, wt = 0.39 * W;
+    const body = R([[cx - wb, yb], [cx - wt, yb - ht], [cx + wt, yb - ht], [cx + wb, yb]]);
+    p.shadedFill(body, "#1f2029", "#111218", light, wt, 0.4);
+    p.clip(body, () => {
+      p.band(R([[cx - wt, yb - ht + 5 * u], [cx + wt, yb - ht + 5 * u]]), "#f2ca52", 5.5 * u, 1.0 * u);
+    });
+    p.poly(body, null, ow);
+    // Curved chinstrap + brass badge + plume
+    p.arc(cx, yb - 12 * u, 28 * u, 14 * u, 15, 165, 2.5 * u, "#f2ca52");
+    const [bx, by] = R([[cx, yb - 0.28 * HH]])[0];
+    p.ell(bx, by, 9 * u, 11 * u, "#f2ca52", 2.2 * u);
+    const [px, py] = R([[cx, yb - ht - 9 * u]])[0];
+    p.ell(px, py, 7.5 * u, 11 * u, "#d92b34", 2.4 * u);
+    p.ell(px, py - 6 * u, 6.0 * u, 6.0 * u, "#ffffff", 2.0 * u);
+    const [vx, vy] = R([[cx + (facing || 1) * 6 * u, yb + 2 * u]])[0];
+    p.ell(vx, vy, 34 * u, 5.5 * u, "#111218", ow, 0, 180, (a * 180) / Math.PI);
+  } else if (o.hat === "officer_bicorn") {
+    const yb = crown + 0.21 * HH;
+    const body = R([
+      [cx - 66 * u, yb + 4 * u], [cx - 30 * u, yb - 0.38 * HH], [cx, yb - 0.44 * HH],
+      [cx + 30 * u, yb - 0.38 * HH], [cx + 66 * u, yb + 4 * u], [cx, yb + 10 * u],
+    ]);
+    p.shadedFill(body, "#1a2236", "#0f1422", light, 62 * u, 0.35);
+    p.band(body.concat([body[0]]), "#f2ca52", 2.2 * u, 1.1 * u, "round");
+    p.poly(body, null, ow);
   }
 };
 
@@ -477,7 +524,7 @@ const drawHatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number,
 export type PropKind =
   | null | "scroll" | "ruler" | "pointUp" | "cheer" | "cane" | "coinbag" | "mallet" | "phone"
   | "sword" | "spyglass" | "quill" | "torch" | "lantern" | "hammer" | "megaphone"
-  | "blueprint" | "scales" | "goblet";
+  | "blueprint" | "scales" | "goblet" | "musket";
 
 export type CharOpts = {
   phase?: number; expr?: Expr; mode?: "stand" | "walk" | "stomp";
@@ -598,6 +645,10 @@ export const drawCharacter = (p: Pen, o: Outfit, opts: CharOpts) => {
     const S2 = sh(1);
     armR = [S2, [S2[0] + 16 * u, S2[1] + 0.28 * HH], [S2[0] + 24 * u, S2[1] + 0.15 * HH]];
     frontR = true;
+  } else if (prop === "musket") {
+    const S2 = sh(1);
+    armR = [S2, [S2[0] + 15 * u, S2[1] + 0.28 * HH], [S2[0] + 10 * u, S2[1] + 0.12 * HH]];
+    frontR = true;
   }
 
   const drawArm = (pts: [P2, P2, P2]) => {
@@ -653,6 +704,17 @@ export const drawCharacter = (p: Pen, o: Outfit, opts: CharOpts) => {
       p.band([[tcx - 28 * u, chin], [tcx + 16 * u, torsoBot - 24 * u]], "#232630", 4.5 * u, 1.0 * u);
       p.poly([[tcx + 4 * u, torsoBot - 36 * u], [tcx + 26 * u, torsoBot - 36 * u], [tcx + 26 * u, torsoBot - 18 * u], [tcx + 4 * u, torsoBot - 18 * u]], "#2d313d", 2.0 * u);
       p.ell(tcx + 15 * u, torsoBot - 27 * u, 6 * u, 6 * u, "#78b7eb", 1.8 * u);
+    }
+    if (o.crossBelt) {
+      // White buff leather X-crossbelts + brass centre plate
+      p.band([[tcx - 28 * u, chin], [tcx + 26 * u, torsoBot - 10 * u]], "#fbf8f1", 8.5 * u, 1.8 * u);
+      p.band([[tcx + 28 * u, chin], [tcx - 26 * u, torsoBot - 10 * u]], "#fbf8f1", 8.5 * u, 1.8 * u);
+      p.ell(tcx, chin + 42 * u, 6.5 * u, 7.5 * u, "#f2ca52", 2.0 * u);
+    }
+    if (o.goldEpaulettes) {
+      for (const s of [-1, 1]) {
+        p.ell(tcx + s * 32 * u, chin + 10 * u, 12 * u, 7 * u, "#f2ca52", 2.2 * u);
+      }
     }
     if (!o.leatherApron && !o.armorPlate) {
       for (let i = 0; i < 3; i++) {
@@ -729,6 +791,11 @@ export const drawCharacter = (p: Pen, o: Outfit, opts: CharOpts) => {
       p.poly([[hx - 7 * u, hy - 24 * u], [hx + 9 * u, hy - 24 * u], [hx + 9 * u, hy + 4 * u], [hx - 7 * u, hy + 4 * u]], "#1f2430", 2.0 * u);
       p.ell(hx + u, hy - 16 * u, 3.2 * u, 3.2 * u, "#8bd3ff", 1.2 * u);
       p.dot(hx, hy, 5.4 * u);
+    } else if (prop === "musket") {
+      // Brown Bess flintlock musket + gleaming silver bayonet carried at shoulder
+      p.band([[hx, hy + 22 * u], [hx + 4 * u, hy - 85 * u]], "#6e4222", 6.2 * u, 1.8 * u, "round");
+      p.band([[hx + 4 * u, hy - 85 * u], [hx + 6 * u, hy - 135 * u]], "#cbd5e1", 3.4 * u, 1.4 * u, "round");
+      p.dot(hx, hy, 5.6 * u);
     }
   }
 
@@ -881,4 +948,41 @@ export const fxShadow = (p: Pen, hex: string) => {
   gr.addColorStop(0, hex); gr.addColorStop(0.55, hex); gr.addColorStop(1, "#ffffff");
   g.fillStyle = gr; g.fillRect(-80, -80, 160, 160);
   g.restore();
+};
+
+export const fxWhistleNotes = (p: Pen, t: number, dir = 1) => {
+  // Floating musical notes drifting from whistling soldiers in Shots 1 & 2
+  const g = p.g;
+  g.save();
+  g.font = "900 64px 'Arial Black', sans-serif";
+  g.textAlign = "center"; g.textBaseline = "middle";
+  for (let i = 0; i < 2; i++) {
+    const u = (t + i * 0.5) % 1;
+    const x = 150 + dir * (25 + u * 75) + Math.sin(u * Math.PI * 3 + i) * 14;
+    const y = 210 - u * 155;
+    const sc = (0.7 + 0.4 * Math.sin(u * Math.PI)) * (1 - 0.25 * u);
+    g.save();
+    g.translate(x, y); g.scale(sc, sc);
+    g.lineWidth = 10; g.strokeStyle = INK; g.strokeText(i % 2 ? "♫" : "♪", 0, 0);
+    g.fillStyle = i % 2 ? "#fde047" : "#38bdf8"; g.fillText(i % 2 ? "♫" : "♪", 0, 0);
+    g.restore();
+  }
+  g.restore();
+};
+
+export const fxSplashBurst = (p: Pen, t: number) => {
+  // Cartoon water splash droplets around soldiers chest-deep in the river (Shots 5 & 7)
+  const e = 1 - (1 - clamp(t, 0, 1)) ** 2;
+  for (let i = 0; i < 7; i++) {
+    const a = rad(-165 + i * 25);
+    const r = 35 + e * (85 + (i % 2) * 25);
+    const x = 150 + Math.cos(a) * r, y = 195 + Math.sin(a) * r + e * e * 45;
+    p.ell(x, y, 10 * (1 - 0.4 * t), 16 * (1 - 0.4 * t), i % 2 ? "#e0f2fe" : "#7dd3fc", 3.0, 0, 360, (a * 180) / Math.PI + 90);
+  }
+};
+
+export const fxBoltSnapSpark = (p: Pen, t: number) => {
+  // Metallic shear flash when the iron anchor bolt snaps in Shot 5
+  fxBurst(p, t, "#facc15");
+  fxBurst(p, clamp(t * 1.2, 0, 1), "#fb923c");
 };
