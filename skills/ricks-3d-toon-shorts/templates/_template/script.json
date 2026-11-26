@@ -1,0 +1,91 @@
+{
+  "title": "Short Starter",
+  "topic": "Historical Paradox",
+  "target_duration": 39.5,
+  "lead": 0.02,
+  "gap": 0.12,
+  "outro": 0.35,
+  "loop": true,
+  "lines": [
+    {
+      "id": 1,
+      "beat": "hook",
+      "speaker": "narrator",
+      "emotion": "urgent_hook",
+      "speed": 1.18,
+      "pitch_semi": 0.6,
+      "gain_db": 1.2,
+      "text": "He built four giant stone pillars to hold up a town hall, and left a two-inch air gap at the top."
+    },
+    {
+      "id": 2,
+      "beat": "setting",
+      "speaker": "narrator",
+      "emotion": "rising_tension",
+      "speed": 1.14,
+      "pitch_semi": 0.4,
+      "gain_db": 0.6,
+      "text": "It was 1689 in Windsor, and the panicked city council swore the ceiling would collapse on their heads."
+    },
+    {
+      "id": 3,
+      "beat": "escalation",
+      "speaker": "narrator",
+      "emotion": "character_shout",
+      "speed": 1.10,
+      "pitch_semi": 0.8,
+      "gain_db": 1.8,
+      "text": "The mayor turned bright purple and ordered Christopher Wren to build extra supporting columns immediately!"
+    },
+    {
+      "id": 4,
+      "beat": "crisis",
+      "speaker": "narrator",
+      "emotion": "ultimatum_sly",
+      "speed": 1.08,
+      "pitch_semi": -0.4,
+      "gain_db": 0.0,
+      "text": "Wren knew his math was flawless, but refusing the council meant losing his royal commission and facing prison."
+    },
+    {
+      "id": 5,
+      "beat": "pivot",
+      "speaker": "narrator",
+      "emotion": "intimate_reveal",
+      "speed": 1.04,
+      "pitch_semi": -0.6,
+      "gain_db": -1.0,
+      "text": "You see, stone arches and cantilevered oak beams don't push downward; they lock tightly together in pure compression."
+    },
+    {
+      "id": 6,
+      "beat": "analogy",
+      "speaker": "narrator",
+      "emotion": "neutral",
+      "speed": 1.12,
+      "pitch_semi": 0.0,
+      "gain_db": 0.0,
+      "text": "Just like stones wedge together inside a bridge keystone, the upper floor was already completely self-supporting."
+    },
+    {
+      "id": 7,
+      "beat": "triumph",
+      "speaker": "narrator",
+      "emotion": "mock_triumph",
+      "speed": 1.16,
+      "pitch_semi": 0.5,
+      "gain_db": 1.0,
+      "text": "So Wren built the four pillars exactly as demanded, but secretly left daylight shining through the top."
+    },
+    {
+      "id": 8,
+      "beat": "loop",
+      "speaker": "narrator",
+      "emotion": "loop_connector",
+      "speed": 1.15,
+      "pitch_semi": 0.5,
+      "gain_db": 0.8,
+      "text": "For two hundred years nobody noticed the gap, leaving the town council staring upward at daylight..."
+    }
+  ]
+}

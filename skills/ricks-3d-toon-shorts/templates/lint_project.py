@@ -22,6 +22,8 @@ def fail(msg, fix): issues.append(f"FAIL: {msg}\n  -> HOW TO FIX: {fix}")
 
 # 1. Script & Loop Checks
 sj = P / "script.json"
+if not sj.exists():
+    sj = P / "data" / "script.json"
 script_title = ""
 if not sj.exists():
     fail("script.json missing", "Create script.json following WEAK_MODEL_PLAYBOOK.md Section 2.")
@@ -119,6 +121,32 @@ if cast_p.exists():
              "Import { saccadeAt, idleAlive } from './anim' in src/cast.ts and wire look/lookY/phase/headTilt per frame!")
     else:
         ok("Dynamic eye-darts / idle micro-acting verified in src/cast.ts")
+
+    # Grounded Anchor Law check (no sunken/amputated feet)
+    if "PlaneGeometry(480" in ct or "480 * SU" in ct:
+        fail("src/cast.ts uses 480x760 canvas geometry which amputates shins and feet!",
+             "Change BODY_GEO to PlaneGeometry(600 * SU, 1000 * SU) translated by (0, (975 - 500) * SU, 0).")
+    elif ("PlaneGeometry(600 * SU, 1000 * SU)" in ct or "PlaneGeometry(CHAR_W * SU, CHAR_H * SU)" in ct):
+        ok("Grounded Anchor Law verified: 600x1000 rig canvas with sole at y=0.0")
+    else:
+        warn_msg = "Could not verify PlaneGeometry(600 * SU, 1000 * SU) in src/cast.ts"
+        print(f"WARN: {warn_msg}")
+
+# Audio Pacing Check (2.65 - 4.0 words/sec)
+lines_j = P / "data" / "lines.json"
+if lines_j.exists():
+    try:
+        ldata = json.load(open(lines_j, encoding="utf-8"))
+        tot_s = float(ldata[-1]["end"]) if ldata else 0.0
+        w_cnt = sum(len(l.get("text", "").split()) for l in ldata)
+        wps = w_cnt / tot_s if tot_s > 0 else 0
+        if wps < 2.65:
+            fail(f"Audio pacing is TOO SLOW ({wps:.2f} wps < 2.65 target; duration {tot_s:.1f}s)",
+                 "Shorts must maintain 2.7-3.8 words/sec to avoid viewer drop-off. Apply atempo >= 1.15 in voice_align.py.")
+        else:
+            ok(f"Narration pacing verified: {wps:.2f} wps ({tot_s:.1f}s total duration)")
+    except Exception as e:
+        pass
 
 if story_p.exists():
     stt = story_p.read_text(encoding="utf-8")

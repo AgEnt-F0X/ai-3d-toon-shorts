@@ -1,0 +1,101 @@
+{
+  "title": "The Great Diamond Hoax of 1872",
+  "lead": 0.02,
+  "gap": 0.08,
+  "outro": 0.06,
+  "loop": true,
+  "sources": [
+    "Asbury, Herbert. The Barbary Coast (1933)",
+    "King, Clarence. Geological and Topographical Atlas of the 40th Parallel (1876)"
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "beat": "hook",
+      "light": "day",
+      "emotion": "urgent_hook",
+      "speed": 1.16,
+      "pitch_semi": 0.6,
+      "gain_db": 1.2,
+      "gap": 0.10,
+      "text": "They secretly blasted cheap diamonds out of a shotgun into a bare sandstone cliff."
+    },
+    {
+      "id": 2,
+      "beat": "setting",
+      "light": "day",
+      "emotion": "rising_tension",
+      "speed": 1.12,
+      "pitch_semi": 0.2,
+      "gain_db": 0.4,
+      "gap": 0.08,
+      "text": "It's 1872, and two dusty prospectors buy bags of rejected industrial gems in Europe, then hike deep into Wyoming."
+    },
+    {
+      "id": 3,
+      "beat": "bait",
+      "light": "day",
+      "emotion": "mock_triumph",
+      "speed": 1.14,
+      "pitch_semi": 0.5,
+      "gain_db": 0.8,
+      "gap": 0.08,
+      "text": "Weeks later, they dump a leather sack of glittering stones onto a San Francisco bank counter."
+    },
+    {
+      "id": 4,
+      "beat": "greed",
+      "light": "day",
+      "emotion": "ultimatum_sly",
+      "speed": 1.06,
+      "pitch_semi": -0.3,
+      "gain_db": 0.3,
+      "gap": 0.08,
+      "text": "Mining tycoons and even Charles Tiffany inspect the stash—and declare the mountain worth millions."
+    },
+    {
+      "id": 5,
+      "beat": "payout",
+      "light": "day",
+      "emotion": "rising_tension",
+      "speed": 1.12,
+      "pitch_semi": 0.2,
+      "gain_db": 0.4,
+      "gap": 0.08,
+      "text": "Terrified of losing out, the syndicate hands over six hundred thousand dollars in cash on the spot."
+    },
+    {
+      "id": 6,
+      "beat": "pivot",
+      "light": "night",
+      "emotion": "intimate_reveal",
+      "speed": 1.00,
+      "pitch_semi": -0.8,
+      "gain_db": -0.4,
+      "gap": 0.12,
+      "text": "You see, diamonds and rubies never form together in nature—and a government geologist spots gems jammed straight into anthills."
+    },
+    {
+      "id": 7,
+      "beat": "expose",
+      "light": "golden",
+      "emotion": "sly_punch",
+      "speed": 1.10,
+      "pitch_semi": 0.4,
+      "gain_db": 0.9,
+      "gap": 0.08,
+      "text": "By the time inspectors find the shotgun blasts in the rock wall, both swindlers have already vanished with the money."
+    },
+    {
+      "id": 8,
+      "beat": "loop",
+      "light": "golden",
+      "emotion": "loop_connector",
+      "speed": 1.15,
+      "pitch_semi": 0.5,
+      "gain_db": 1.0,
+      "gap": 0.06,
+      "text": "Leaving America's richest tycoons six hundred thousand dollars poorer, and wondering how"
+    }
+  ]
+}

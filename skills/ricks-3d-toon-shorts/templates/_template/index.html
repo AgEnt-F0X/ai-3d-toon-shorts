@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <title>3D Toon Short</title>
+    <style>
+      html, body {
+        margin: 0; padding: 0; width: 100%; height: 100%;
+        overflow: hidden; background: #000;
+      }
+      #app {
+        position: absolute; left: 50%; top: 50%;
+        transform: translate(-50%, -50%);
+        width: 100vw; height: 100vh;
+        max-width: calc(100vh * 9 / 16);
+        max-height: calc(100vw * 16 / 9);
+      }
+      #cv { width: 100% !important; height: 100% !important; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="cv"></canvas>
+    </div>
+    <script type="module" src="dist/bundle.js"></script>
+  </body>
+</html>

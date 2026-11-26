@@ -1,0 +1,15 @@
+{
+  "name": "ricks-3d-toon-engine",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "postprocessing": "6.37.2",
+    "three": "0.175.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.175.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2"
+  }
+}

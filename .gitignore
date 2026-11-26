@@ -63,16 +63,16 @@ desktop.ini
 *.swp
 *.swo
 
-# ----- External tools & experimental folders -----
-MoneyPrinterTurbo/
-claude-animated-shorts/
-commentator-kit/
-shorts-engine/
-ai-video-editor/
-faceless-shorts/
-ricks-3d-toon-shorts/
-balloon-sheep-short/
-wren-pillars-short/
+# ----- External tools & experimental folders (root level only) -----
+/MoneyPrinterTurbo/
+/claude-animated-shorts/
+/commentator-kit/
+/shorts-engine/
+/ai-video-editor/
+/faceless-shorts/
+/ricks-3d-toon-shorts/
+/balloon-sheep-short/
+/wren-pillars-short/
 CHAT_SUMMARY_FOR_AI.txt
 .agents/mcp_config.json
 .agents/skills/*

@@ -1,0 +1,100 @@
+// Main Entry Compositor (shorts/dantzig-homework-short/src/main.ts)
+import * as THREE from "three";
+import { mountShortApp, ShortWorldHooks, ShortAppConfig } from "engine/look/renderer";
+import { SkyLightingRig } from "engine/look/sky_rig";
+import { Pool, Actor, Fx, renderPlacedActor, getActorLandmarks } from "engine/chars/rig";
+import { applyCameraToThree, shotAt } from "engine/camera/takes_api";
+import { buildProjectSet } from "./world";
+import { stageAt, fxAt } from "./cast";
+import { camAt, midCamForShot, DOF_RULES } from "./takes";
+import { TIMELINE, SHOTS, FPS } from "./story";
+import { PROJECT_LIGHTS } from "./look";
+
+const worldRoot = new THREE.Group();
+const skyRig = new SkyLightingRig(worldRoot);
+const set = buildProjectSet();
+worldRoot.add(set.root);
+
+const castGroup = new THREE.Group();
+worldRoot.add(castGroup);
+
+const pool = new Pool();
+const actorMap = new Map<string, Actor>();
+const fxMap = new Map<string, Fx>();
+
+function getActor(id: string): Actor {
+  let a = actorMap.get(id);
+  if (!a) {
+    a = new Actor(castGroup);
+    actorMap.set(id, a);
+  }
+  return a;
+}
+
+function getFx(id: string): Fx {
+  let x = fxMap.get(id);
+  if (!x) {
+    x = new Fx(castGroup);
+    fxMap.set(id, x);
+  }
+  return x;
+}
+
+let voiceEnv: number[] = [];
+const lookTarget = new THREE.Vector3();
+let lastPlacements: ReturnType<typeof stageAt> = [];
+
+const worldHooks: ShortWorldHooks = {
+  root: worldRoot,
+  initAssets: set.initAssets,
+  update: (shotId: number, f: number, camera: THREE.PerspectiveCamera, scene: THREE.Scene) => {
+    // 1. Camera & 3-Act Sky/Sun Rig
+    const sDef = SHOTS.find((s) => s.id === shotId) ?? shotAt(SHOTS, f);
+    const camPose = camAt(shotId, f);
+    applyCameraToThree(camPose, camera);
+    skyRig.apply(sDef, camera, scene, midCamForShot(shotId), PROJECT_LIGHTS[sDef.light]);
+
+    // 2. 3D Set Animations
+    set.update(shotId, f);
+
+    // 3. Expressive Cast + FX Cards
+    actorMap.forEach((a) => { a.mesh.visible = false; });
+    fxMap.forEach((x) => { x.mesh.visible = false; });
+
+    lastPlacements = stageAt(shotId, f, voiceEnv);
+    const t = f / FPS;
+    for (const p of lastPlacements) {
+      renderPlacedActor(pool, getActor(p.id), p, t, camera.position);
+    }
+
+    const fxs = fxAt(shotId, f);
+    for (const fxItem of fxs) {
+      const fxObj = getFx(fxItem.id);
+      fxObj.use(Boolean(fxItem.soft));
+      fxObj.r = pool.req(fxItem.key, 500, 500, 1, fxItem.draw);
+      fxObj.mesh.visible = true;
+      fxObj.mesh.position.set(...fxItem.pos);
+      fxObj.mesh.scale.setScalar(fxItem.scale);
+      fxObj.mesh.lookAt(camera.position.x, fxItem.pos[1], camera.position.z);
+    }
+
+    pool.flush();
+    for (const p of lastPlacements) getActor(p.id).bind();
+    for (const fxItem of fxs) getFx(fxItem.id).bind();
+
+    lookTarget.set(...camPose.look);
+    return lookTarget;
+  },
+};
+
+const appConfig: ShortAppConfig = {
+  world: worldHooks,
+  timeline: TIMELINE,
+  dofRules: DOF_RULES,
+  setVoiceEnvelope: (env: number[]) => {
+    voiceEnv = env;
+  },
+  getActorLandmarks: () => lastPlacements.map((p) => getActorLandmarks(p)),
+};
+
+mountShortApp(appConfig);

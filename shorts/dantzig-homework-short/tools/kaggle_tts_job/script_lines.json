@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "beat": "hook",
+    "light": "day",
+    "emotion": "urgent_hook",
+    "gain_db": 0.6,
+    "instruct": "Brisk, punchy, energetic storytelling hook, crisp diction, zero slow pauses",
+    "text": "He showed up late to class—and accidentally solved two unsolvable math problems."
+  },
+  {
+    "id": 2,
+    "beat": "setting",
+    "light": "day",
+    "emotion": "rising_tension",
+    "gain_db": 0.0,
+    "instruct": "Lively, brisk documentary narrator, smooth flowing pace without mid-sentence pauses",
+    "text": "In 1939, UC Berkeley student George Dantzig copies two equations off the chalkboard, thinking they are homework."
+  },
+  {
+    "id": 3,
+    "beat": "struggle",
+    "light": "day",
+    "emotion": "rising_tension",
+    "gain_db": 0.2,
+    "instruct": "Engaging, brisk storytelling cadence, mild tension, keep moving smoothly",
+    "text": "They feel unusually hard, so he struggles for days before dropping his pages on Professor Neyman’s messy desk."
+  },
+  {
+    "id": 4,
+    "beat": "wait",
+    "light": "day",
+    "emotion": "ultimatum_sly",
+    "gain_db": -0.2,
+    "instruct": "Crisp, steady suspenseful pace with only a brief beat before eight a.m.",
+    "text": "Six weeks pass with silence—until eight a.m. on a quiet Sunday morning."
+  },
+  {
+    "id": 5,
+    "beat": "bang",
+    "light": "day",
+    "emotion": "character_shout",
+    "gain_db": 0.9,
+    "instruct": "Lively, amazed storytelling tone, clearly articulated at medium-brisk speed, never rushed",
+    "text": "Professor Neyman pounds on George’s front door, waving an introduction ready to publish his paper immediately."
+  },
+  {
+    "id": 6,
+    "beat": "pivot",
+    "light": "night",
+    "emotion": "intimate_reveal",
+    "gain_db": -0.4,
+    "instruct": "Lower pitch, slower, intimate conspiratorial reveal tone, crystal clear",
+    "text": "You see, those chalkboard problems weren’t homework—they were two famous open theorems nobody had ever proved."
+  },
+  {
+    "id": 7,
+    "beat": "payoff",
+    "light": "golden",
+    "emotion": "mock_triumph",
+    "gain_db": 0.6,
+    "instruct": "Warm, appreciative, triumphant documentary narrator, steady and clear",
+    "text": "Because George never knew they were impossible, he didn’t quit—and Neyman accepted both as his PhD thesis."
+  },
+  {
+    "id": 8,
+    "beat": "loop",
+    "light": "golden",
+    "emotion": "loop_connector",
+    "gain_db": 0.5,
+    "instruct": "Warm, clean closing cadence at steady medium pace that leads smoothly into the hook",
+    "text": "Launching a math legend's career, all because..."
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "shots": [
+    { "id": 1, "a": 0,    "b": 122,  "light": "day",    "note": "hook: 500 series at station" },
+    { "id": 2, "a": 122,  "b": 285,  "light": "day",    "note": "chaos: blunt train 400m boom" },
+    { "id": 3, "a": 285,  "b": 422,  "light": "day",    "note": "mockery: rattling home window" },
+    { "id": 4, "a": 422,  "b": 583,  "light": "day",    "note": "stakes: 70dB office gauge" },
+    { "id": 5, "a": 583,  "b": 770,  "light": "night",  "note": "pivot: x-ray tunnel plunger" },
+    { "id": 6, "a": 770,  "b": 966,  "light": "day",    "note": "twist: Eiji Nakatsu & kingfisher" },
+    { "id": 7, "a": 966,  "b": 1127, "light": "golden", "note": "payoff: beak -> 10% faster" },
+    { "id": 8, "a": 1127, "b": 1242, "light": "golden", "note": "loop: Fuji viaduct -> whip-zoom" }
+  ]
+}

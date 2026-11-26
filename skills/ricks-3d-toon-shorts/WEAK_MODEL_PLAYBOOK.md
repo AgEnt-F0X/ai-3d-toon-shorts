@@ -140,21 +140,24 @@ Use this exact coordinate cheat-sheet in `src/story.ts` (for characters standing
 
 ---
 
-## 6. Mandatory 4-Command Verification Gate (Run Every Time!)
+## 6. Mandatory 5-Command Verification Gate (Run Every Time!)
 
-Never deliver a video until **all four** commands succeed with zero errors:
+Never deliver a video until **all five** commands succeed with zero errors:
 
 ```powershell
 # 1. Compile TypeScript + verify WebGL boot & zero console errors
 npm run check
 
-# 2. Render test stills of every shot AND inspect every JPEG visually with your Read tool!
+# 2. Automated Fast Preflight Sanity Check (2 seconds)
+C:\Users\Admin\AppData\Local\Programs\Python\Python312\python.exe tools/preflight_check.py .
+
+# 3. Render test stills of every shot AND inspect every JPEG visually with your Read tool!
 node tools/capture.mjs stills review/check_ "0,100,295,355,450,630,800,980,1118,1184"
 
-# 3. Render full 1080x1920 30fps MP4
+# 4. Render full 1080x1920 30fps MP4
 npm run render
 
-# 4. Run BOTH the 30fps frame auditor AND the Weak-Model Project Linter!
+# 5. Run BOTH the 30fps frame auditor AND the Weak-Model Project Linter!
 C:\Users\Admin\AppData\Local\Programs\Python\Python312\python.exe tools/short_qa.py renders/<name>.mp4 review/qa data/shots.json
 C:\Users\Admin\AppData\Local\Programs\Python\Python312\python.exe tools/lint_project.py .
 ```
@@ -162,7 +165,64 @@ If `lint_project.py` prints `ALL LINT CHECKS PASSED (100% READY)!` and `short_qa
 
 ---
 
-## 7. The 60 FPS Schema Engine Guide (`shorts-engine/`)
+## 7. The 5 Critical Production Traps & How to Avoid Them
+
+Lessons derived directly from real production audits (e.g. `kingfisher-bullet-train-short`):
+
+### Trap 1: Sunken / Amputated Feet (The 600×1000 Canvas Law)
+- **The Bug:** Character boots and ankles sink into the floor or render as cut-off stumps surrounded by white rectangular blocks.
+- **Why It Happens:** `toon.ts` draws characters in a `600 x 1000` logical canvas with `sole = 975`. If `cast.ts` creates canvas textures at `480 x 760`, pixels `y = 760..975` (the entire feet) are chopped off! Furthermore, using `MultiplyBlending` on `HalfFloatType` effect composer causes transparent edges to bloom white.
+- **The Iron Fix:**
+  ```ts
+  export const SU = 0.00215;
+  const BODY_GEO = (() => {
+    const g = new THREE.PlaneGeometry(600 * SU, 1000 * SU);
+    g.translate(0, (975 - 500) * SU, 0); // sole = 975 sits at exact local y = 0.0!
+    return g;
+  })();
+  ```
+  And always use **alpha-transparent** dark radial gradients for contact shadows (never white multiply mats).
+
+### Trap 2: Floating Scenery, Detached Trees & Flying Grass Slabs
+- **The Bug:** Trees, rails, or platform slabs float in mid-air at 0:09 when the camera tilts, or background mountain ridges end abruptly revealing a void underneath.
+- **The Iron Fix:**
+  - All flat ground elements must have `y = 0.0` (or strictly match terrain height). Never set arbitrary positive `y = 0.4..1.6` on flat ground.
+  - Background mountains and ridges must sit at $Z \le -5.0$ and their geometry base MUST extend well below the bottom of the camera frustum (e.g. `y = -2.0` to `-4.0`) so low camera angles or downward tilts never expose an empty horizon gap.
+
+### Trap 3: Comic FX & Text Badges Drifting in Empty Space
+- **The Bug:** Squiggles, frustration steam, or exclamation marks spawn 2 meters away on a background wall, or 3D text badges clip through the protagonist's body.
+- **The Iron Fix:**
+  - Dynamic FX must be anchored relative to the character rig's head: `headTop = charY + (975 - 180) * SU`.
+  - Position badges and diagrams at $Z \approx 2.0 - 2.5$ with clear camera line-of-sight.
+
+### Trap 4: Sluggish TTS Pacing (> 50s Video, < 2.65 WPS)
+- **The Bug:** Narrator speaks too slowly, causing the short to drag for 55–60s and destroying viewer retention.
+- **The Iron Fix:**
+  - Script must be sized for **3.2 to 3.8 words/second** (~110–135 words for a 35–40s short).
+  - Inter-sentence silence gaps must be clamped to **100–160 ms**.
+  - If using Kokoro or Qwen3-TTS, apply tempo-stretch (`atempo=1.15..1.22`) if baseline speed is under 2.8 wps.
+
+### Trap 5: Inconsistent Voice Timbre Across Lines
+- **The Bug:** Voice tone, accent, or pitch shifts jarringly between shots.
+- **The Iron Fix:**
+  - In Qwen3-TTS: Lock a **single consistent `instruct` text** and **fixed random seed** across all 8 lines.
+  - In Kokoro: Keep the primary base voice constant across all lines (e.g. `am_puck` or `am_michael` as the 60%+ anchor).
+
+---
+
+## 8. Token Reduction with Headroom Context Optimization
+
+When developing, debugging, or running sub-agents (e.g. OpenCode, Claude Code):
+- Intercepting large file reads, command outputs, and git diffs saves **20% to 57% tokens**.
+- Launch OpenCode wrapped through Headroom:
+  ```powershell
+  headroom wrap opencode -- "continue work on shorts"
+  ```
+- Headroom proxy automatically runs on `http://127.0.0.1:8787` and enables lossless Compress-Cache-Retrieve (`headroom_retrieve` MCP tool).
+
+---
+
+## 9. The 60 FPS Schema Engine Guide (`shorts-engine/`)
 
 When you want to create a fast, dynamic 60 FPS motion short driven purely by a JSON timeline without writing custom 3D scene code:
 

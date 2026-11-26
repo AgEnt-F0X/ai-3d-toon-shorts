@@ -1,0 +1,46 @@
+[{"stream_name":"stderr","time":44.285903153,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":44.285952084,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":44.285958251,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":66.45161575,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":66.45164794,"data":"I0000 00:00:1795620405.317203       8 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":85.320448675,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":85.320500352,"data":"I0000 00:00:1795620424.187508       8 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":90.530292602,"data":"WARNING:torchao.kernel.intmm:Warning: Detected no triton, on systems without Triton certain kernels will not work\n"}
+,{"stream_name":"stdout","time":92.143884657,"data":"\n"}
+,{"stream_name":"stdout","time":92.143918065,"data":"********\n"}
+,{"stream_name":"stdout","time":92.143924233,"data":"Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.\n"}
+,{"stream_name":"stdout","time":92.143929733,"data":"********\n"}
+,{"stream_name":"stdout","time":92.143934106,"data":" \n"}
+,{"stream_name":"stderr","time":92.1469761,"data":"/bin/sh: 1: sox: not found\n"}
+,{"stream_name":"stderr","time":92.147380336,"data":"WARNING:sox:SoX could not be found!\n"}
+,{"stream_name":"stderr","time":92.147401798,"data":"\n"}
+,{"stream_name":"stderr","time":92.147407016,"data":"    If you do not have SoX, proceed here:\n"}
+,{"stream_name":"stderr","time":92.147411738,"data":"     - - - http://sox.sourceforge.net/ - - -\n"}
+,{"stream_name":"stderr","time":92.147416409,"data":"\n"}
+,{"stream_name":"stderr","time":92.147420525,"data":"    If you do (or think that you should) have SoX, double-check your\n"}
+,{"stream_name":"stderr","time":92.147425584,"data":"    path variables.\n"}
+,{"stream_name":"stderr","time":92.147430041,"data":"    \n"}
+,{"stream_name":"stdout","time":95.237144373,"data":"Loading Qwen3-TTS-12Hz-1.7B-CustomVoice (device=cpu, dtype=torch.float32)...\n"}
+,{"stream_name":"stderr","time":125.931587086,"data":"\rFetching 4 files:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rFetching 4 files:  25%|██▌       | 1/4 [00:00\u003c00:00,  4.17it/s]\rFetching 4 files:  75%|███████▌  | 3/4 [00:01\u003c00:00,  1.47it/s]\rFetching 4 files: 100%|██████████| 4/4 [00:01\u003c00:00,  2.10it/s]\n"}
+,{"stream_name":"stderr","time":131.366404991,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":197.603045595,"data":"L01 1.98wps -\u003e WSOLA 1.180x\n"}
+,{"stream_name":"stderr","time":197.916501934,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":276.050191507,"data":"L02 2.21wps -\u003e WSOLA 1.180x\n"}
+,{"stream_name":"stderr","time":276.422559146,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":351.962804514,"data":"L03 2.40wps -\u003e WSOLA 1.180x\n"}
+,{"stream_name":"stderr","time":352.341843398,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":418.67432825,"data":"L04 1.78wps -\u003e WSOLA 1.180x\n"}
+,{"stream_name":"stderr","time":418.973151268,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":418.975476719,"data":"  File \"/kaggle/src/script.py\", line 464, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":418.975506436,"data":"    main()\n"}
+,{"stream_name":"stderr","time":418.975641212,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":418.975645241,"data":"  File \"/kaggle/src/script.py\", line 285, in main\n"}
+,{"stream_name":"stderr","time":418.975649121,"data":"    raise RuntimeError(f\"Missing preserved v2 WAV for line {i}\")\n"}
+,{"stream_name":"stderr","time":418.975652783,"data":"RuntimeError: Missing preserved v2 WAV for line 4\n"}
+,{"stream_name":"stderr","time":426.098179473,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":426.098226185,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":426.468216045,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":426.468335873,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":427.498006492,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":428.666983001,"data":"[NbConvertApp] Writing 371267 bytes to __results__.html\n"}
+]

@@ -1,0 +1,42 @@
+[{"stream_name":"stderr","time":49.432238245,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":49.432278367,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.18.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":49.432284572,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":49.432288827,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":94.071556701,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":94.071594654,"data":"I0000 00:00:1795626097.375683       8 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":100.732508865,"data":"\n"}
+,{"stream_name":"stdout","time":100.732538782,"data":"********\n"}
+,{"stream_name":"stdout","time":100.732546268,"data":"Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.\n"}
+,{"stream_name":"stdout","time":100.732555476,"data":"********\n"}
+,{"stream_name":"stdout","time":100.732559075,"data":" \n"}
+,{"stream_name":"stderr","time":100.735185235,"data":"/bin/sh: 1: sox: not found\n"}
+,{"stream_name":"stderr","time":100.73552194,"data":"WARNING:sox:SoX could not be found!\n"}
+,{"stream_name":"stderr","time":100.735537744,"data":"\n"}
+,{"stream_name":"stderr","time":100.735543098,"data":"    If you do not have SoX, proceed here:\n"}
+,{"stream_name":"stderr","time":100.735548115,"data":"     - - - http://sox.sourceforge.net/ - - -\n"}
+,{"stream_name":"stderr","time":100.735553353,"data":"\n"}
+,{"stream_name":"stderr","time":100.735557758,"data":"    If you do (or think that you should) have SoX, double-check your\n"}
+,{"stream_name":"stderr","time":100.735562755,"data":"    path variables.\n"}
+,{"stream_name":"stderr","time":100.73556707,"data":"    \n"}
+,{"stream_name":"stderr","time":131.361864142,"data":"\rFetching 4 files:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rFetching 4 files:  25%|██▌       | 1/4 [00:00\u003c00:00,  4.29it/s]\rFetching 4 files:  75%|███████▌  | 3/4 [00:01\u003c00:00,  1.54it/s]\rFetching 4 files: 100%|██████████| 4/4 [00:01\u003c00:00,  2.19it/s]\n"}
+,{"stream_name":"stderr","time":141.011627661,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":168.971077038,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":168.971112129,"data":"  File \"/kaggle/src/script.py\", line 182, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":168.971118011,"data":"    heard = \" \".join(s.text.strip() for s in segs).lower()\n"}
+,{"stream_name":"stderr","time":168.971122714,"data":"            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":168.971127032,"data":"  File \"/kaggle/src/script.py\", line 182, in \u003cgenexpr\u003e\n"}
+,{"stream_name":"stderr","time":168.971131546,"data":"    heard = \" \".join(s.text.strip() for s in segs).lower()\n"}
+,{"stream_name":"stderr","time":168.97113592,"data":"                                             ^^^^\n"}
+,{"stream_name":"stderr","time":168.971140207,"data":"  File \"/usr/local/lib/python3.13/dist-packages/faster_whisper/transcribe.py\", line 1190, in generate_segments\n"}
+,{"stream_name":"stderr","time":168.971144775,"data":"    encoder_output = self.encode(segment)\n"}
+,{"stream_name":"stderr","time":168.971159182,"data":"  File \"/usr/local/lib/python3.13/dist-packages/faster_whisper/transcribe.py\", line 1400, in encode\n"}
+,{"stream_name":"stderr","time":168.971162962,"data":"    return self.model.encode(features, to_cpu=to_cpu)\n"}
+,{"stream_name":"stderr","time":168.971166415,"data":"           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":168.971169832,"data":"RuntimeError: Library libcublas.so.12 is not found or cannot be loaded\n"}
+,{"stream_name":"stderr","time":180.997685089,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":180.997721644,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":181.319957065,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":181.319985207,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":182.17683938,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":182.741850559,"data":"[NbConvertApp] Writing 332629 bytes to __results__.html\n"}
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "beat": "hook",
+    "f0": 0,
+    "f1": 118,
+    "dur": 118,
+    "light": "day"
+  },
+  {
+    "id": 2,
+    "beat": "setting",
+    "f0": 118,
+    "f1": 326,
+    "dur": 208,
+    "light": "day"
+  },
+  {
+    "id": 3,
+    "beat": "bait",
+    "f0": 326,
+    "f1": 454,
+    "dur": 128,
+    "light": "day"
+  },
+  {
+    "id": 4,
+    "beat": "greed",
+    "f0": 454,
+    "f1": 616,
+    "dur": 162,
+    "light": "day"
+  },
+  {
+    "id": 5,
+    "beat": "payout",
+    "f0": 616,
+    "f1": 760,
+    "dur": 144,
+    "light": "day"
+  },
+  {
+    "id": 6,
+    "beat": "pivot",
+    "f0": 760,
+    "f1": 997,
+    "dur": 237,
+    "light": "night"
+  },
+  {
+    "id": 7,
+    "beat": "expose",
+    "f0": 997,
+    "f1": 1159,
+    "dur": 162,
+    "light": "golden"
+  },
+  {
+    "id": 8,
+    "beat": "loop",
+    "f0": 1159,
+    "f1": 1286,
+    "dur": 127,
+    "light": "golden"
+  }
+]

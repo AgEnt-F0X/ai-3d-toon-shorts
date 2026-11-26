@@ -1,0 +1,50 @@
+[{"stream_name":"stderr","time":42.632081919,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":42.632190971,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":42.632201292,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":63.614051734,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":63.614091609,"data":"I0000 00:00:1795616467.116731       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":81.304029593,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":81.304070448,"data":"I0000 00:00:1795616484.808550       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":86.527080518,"data":"WARNING:torchao.kernel.intmm:Warning: Detected no triton, on systems without Triton certain kernels will not work\n"}
+,{"stream_name":"stdout","time":88.06650876,"data":"\n"}
+,{"stream_name":"stdout","time":88.066547694,"data":"********\n"}
+,{"stream_name":"stdout","time":88.066552961,"data":"Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.\n"}
+,{"stream_name":"stdout","time":88.066557019,"data":"********\n"}
+,{"stream_name":"stdout","time":88.066560129,"data":" \n"}
+,{"stream_name":"stderr","time":88.069570618,"data":"/bin/sh: 1: sox: not found\n"}
+,{"stream_name":"stderr","time":88.069802419,"data":"WARNING:sox:SoX could not be found!\n"}
+,{"stream_name":"stderr","time":88.069826924,"data":"\n"}
+,{"stream_name":"stderr","time":88.06983301,"data":"    If you do not have SoX, proceed here:\n"}
+,{"stream_name":"stderr","time":88.069837886,"data":"     - - - http://sox.sourceforge.net/ - - -\n"}
+,{"stream_name":"stderr","time":88.069842843,"data":"\n"}
+,{"stream_name":"stderr","time":88.069847369,"data":"    If you do (or think that you should) have SoX, double-check your\n"}
+,{"stream_name":"stderr","time":88.069861295,"data":"    path variables.\n"}
+,{"stream_name":"stderr","time":88.06986588,"data":"    \n"}
+,{"stream_name":"stdout","time":91.066270129,"data":"Loading Qwen3-TTS-12Hz-1.7B-CustomVoice (device=cpu, dtype=torch.float32)...\n"}
+,{"stream_name":"stderr","time":123.263769304,"data":"\rFetching 4 files:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rFetching 4 files:  25%|██▌       | 1/4 [00:00\u003c00:00,  3.92it/s]\rFetching 4 files:  75%|███████▌  | 3/4 [00:02\u003c00:00,  1.34it/s]\rFetching 4 files: 100%|██████████| 4/4 [00:02\u003c00:00,  1.92it/s]\n"}
+,{"stream_name":"stderr","time":128.844474098,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":190.073601985,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":277.316340037,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":382.660584049,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":446.327247291,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":507.805962106,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":580.722003583,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":651.647162588,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":684.106414863,"data":"Pause-trimmed speech: 52.32s -\u003e applying pitch-preserving WSOLA rate=1.280x\n"}
+,{"stream_name":"stdout","time":684.389189914,"data":"L01 [ 0.02s-\u003e 4.76s] (4.74s) | He showed up late to class—and accidentally solved two unsolvable math problems.\n"}
+,{"stream_name":"stdout","time":684.731344199,"data":"L02 [ 4.90s-\u003e11.22s] (6.31s) | In 1939, UC Berkeley student George Dantzig copies two equations off the chalkboard, thinking they are homework.\n"}
+,{"stream_name":"stdout","time":685.151337502,"data":"L03 [11.36s-\u003e19.00s] (7.64s) | They feel unusually hard, so he struggles for days before dropping his pages on Professor Neyman’s messy desk.\n"}
+,{"stream_name":"stdout","time":685.413276776,"data":"L04 [19.14s-\u003e24.01s] (4.87s) | Six weeks pass with silence—until eight a.m. on a quiet Sunday morning.\n"}
+,{"stream_name":"stdout","time":685.677692578,"data":"L05 [24.15s-\u003e28.91s] (4.76s) | Professor Neyman pounds on George’s front door, waving an introduction ready to publish his paper immediately.\n"}
+,{"stream_name":"stdout","time":685.945981164,"data":"L06 [29.05s-\u003e34.09s] (5.04s) | You see, those chalkboard problems weren’t homework—they were two famous open theorems nobody had ever proved.\n"}
+,{"stream_name":"stdout","time":686.218677181,"data":"L07 [34.23s-\u003e39.21s] (4.98s) | Because George never knew they were impossible, he didn’t quit—and Neyman accepted both as his PhD thesis.\n"}
+,{"stream_name":"stdout","time":686.349374715,"data":"L08 [39.35s-\u003e41.75s] (2.40s) | Launching a math legend's career, all because...\n"}
+,{"stream_name":"stdout","time":686.544686662,"data":"Running faster-whisper small.en alignment (cpu, int8)...\n"}
+,{"stream_name":"stdout","time":714.658332524,"data":"DONE: speaker=Ryan | lines=8 | words=119 | whisper_heard=120 | duration=41.87s (1256f) | first_word=0.02s | wps=2.84 | max_gap=140.0ms\n"}
+,{"stream_name":"stderr","time":722.177274815,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":722.177327199,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":722.527664454,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":722.527711444,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":723.558626991,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":724.62609517,"data":"[NbConvertApp] Writing 368813 bytes to __results__.html\n"}
+]

@@ -1,0 +1,41 @@
+[{"stream_name":"stderr","time":40.430489785,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":40.430524946,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.18.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":40.430530231,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":40.430533917,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":68.520806779,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":68.520846152,"data":"I0000 00:00:1795625782.969535       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":74.28887861,"data":"\n"}
+,{"stream_name":"stdout","time":74.288904639,"data":"********\n"}
+,{"stream_name":"stdout","time":74.288911485,"data":"Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.\n"}
+,{"stream_name":"stdout","time":74.288916309,"data":"********\n"}
+,{"stream_name":"stdout","time":74.288922055,"data":" \n"}
+,{"stream_name":"stderr","time":74.291659499,"data":"/bin/sh: 1: sox: not found\n"}
+,{"stream_name":"stderr","time":74.291986491,"data":"WARNING:sox:SoX could not be found!\n"}
+,{"stream_name":"stderr","time":74.292026199,"data":"\n"}
+,{"stream_name":"stderr","time":74.292034543,"data":"    If you do not have SoX, proceed here:\n"}
+,{"stream_name":"stderr","time":74.292044329,"data":"     - - - http://sox.sourceforge.net/ - - -\n"}
+,{"stream_name":"stderr","time":74.29204808,"data":"\n"}
+,{"stream_name":"stderr","time":74.292051253,"data":"    If you do (or think that you should) have SoX, double-check your\n"}
+,{"stream_name":"stderr","time":74.292054597,"data":"    path variables.\n"}
+,{"stream_name":"stderr","time":74.292057832,"data":"    \n"}
+,{"stream_name":"stderr","time":109.05348705,"data":"\rFetching 4 files:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rFetching 4 files:  25%|██▌       | 1/4 [00:00\u003c00:01,  2.65it/s]\rFetching 4 files:  75%|███████▌  | 3/4 [00:03\u003c00:01,  1.21s/it]\rFetching 4 files: 100%|██████████| 4/4 [00:03\u003c00:00,  1.18it/s]\n"}
+,{"stream_name":"stderr","time":119.56501936,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":143.887240041,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":143.887861631,"data":"  File \"/kaggle/src/script.py\", line 175, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":143.887874997,"data":"    segs, _ = whisper.transcribe(tmp, word_timestamps=False)\n"}
+,{"stream_name":"stderr","time":143.887879875,"data":"              ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":143.887884264,"data":"  File \"/usr/local/lib/python3.13/dist-packages/faster_whisper/transcribe.py\", line 876, in transcribe\n"}
+,{"stream_name":"stderr","time":143.887889019,"data":"    audio = decode_audio(audio, sampling_rate=sampling_rate)\n"}
+,{"stream_name":"stderr","time":143.887894076,"data":"  File \"/usr/local/lib/python3.13/dist-packages/faster_whisper/audio.py\", line 46, in decode_audio\n"}
+,{"stream_name":"stderr","time":143.887898764,"data":"    with av.open(input_file, mode=\"r\", metadata_errors=\"ignore\") as container:\n"}
+,{"stream_name":"stderr","time":143.887913561,"data":"         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":143.887917437,"data":"  File \"av/container/core.py\", line 479, in av.container.core.open\n"}
+,{"stream_name":"stderr","time":143.887920875,"data":"    def open(\n"}
+,{"stream_name":"stderr","time":143.887924243,"data":"TypeError: open() got an unexpected keyword argument 'metadata_errors'\n"}
+,{"stream_name":"stderr","time":151.110071892,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":151.110102492,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":151.310244401,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":151.310269381,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":152.105923136,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":152.655106343,"data":"[NbConvertApp] Writing 329583 bytes to __results__.html\n"}
+]

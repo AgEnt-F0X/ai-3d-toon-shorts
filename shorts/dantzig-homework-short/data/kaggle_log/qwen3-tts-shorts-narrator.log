@@ -1,0 +1,60 @@
+[{"stream_name":"stderr","time":35.520574686,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":35.520620535,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":35.520625087,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":68.661513176,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":68.661562157,"data":"I0000 00:00:1795604951.028956       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":73.727157711,"data":"\n"}
+,{"stream_name":"stdout","time":73.72718731,"data":"********\n"}
+,{"stream_name":"stdout","time":73.727194126,"data":"Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.\n"}
+,{"stream_name":"stdout","time":73.727199914,"data":"********\n"}
+,{"stream_name":"stdout","time":73.727204776,"data":" \n"}
+,{"stream_name":"stderr","time":73.729593153,"data":"/bin/sh: 1: sox: not found\n"}
+,{"stream_name":"stderr","time":73.729932324,"data":"WARNING:sox:SoX could not be found!\n"}
+,{"stream_name":"stderr","time":73.729949737,"data":"\n"}
+,{"stream_name":"stderr","time":73.729955059,"data":"    If you do not have SoX, proceed here:\n"}
+,{"stream_name":"stderr","time":73.729959628,"data":"     - - - http://sox.sourceforge.net/ - - -\n"}
+,{"stream_name":"stderr","time":73.729964061,"data":"\n"}
+,{"stream_name":"stderr","time":73.729968262,"data":"    If you do (or think that you should) have SoX, double-check your\n"}
+,{"stream_name":"stderr","time":73.729973094,"data":"    path variables.\n"}
+,{"stream_name":"stderr","time":73.729978063,"data":"    \n"}
+,{"stream_name":"stdout","time":75.844592247,"data":"Loading Qwen3-TTS-12Hz-1.7B-CustomVoice in float16 for Kaggle T4...\n"}
+,{"stream_name":"stderr","time":102.660756957,"data":"\rFetching 4 files:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rFetching 4 files:  25%|██▌       | 1/4 [00:00\u003c00:00,  5.18it/s]\rFetching 4 files:  75%|███████▌  | 3/4 [00:01\u003c00:00,  1.81it/s]\rFetching 4 files: 100%|██████████| 4/4 [00:01\u003c00:00,  2.59it/s]\n"}
+,{"stream_name":"stderr","time":108.605570474,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":128.045215401,"data":"L01 [ 0.02s-\u003e 5.56s] (5.54s) | He showed up late to class—and accidentally solved two famously unsolved math problems.\n"}
+,{"stream_name":"stderr","time":128.052473222,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":158.309037865,"data":"L02 [ 5.64s-\u003e17.72s] (12.08s) | It's 1939 at UC Berkeley, and grad student George Dantzig sneaks into the back row, copies two equations off the chalkboard, and assumes they're homework.\n"}
+,{"stream_name":"stderr","time":158.316494131,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":192.947981437,"data":"L03 [17.80s-\u003e31.63s] (13.83s) | They seem tougher than usual, so he wrestles with them for days before apologizing and tossing his pages onto Professor Neyman's overflowing desk.\n"}
+,{"stream_name":"stderr","time":192.955428245,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":211.73082128,"data":"L04 [31.71s-\u003e39.04s] (7.33s) | George worries his late assignment is buried forever—until six weeks later, at eight a.m. on a Sunday morning.\n"}
+,{"stream_name":"stderr","time":211.737777693,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":229.430061801,"data":"L05 [39.12s-\u003e46.16s] (7.04s) | Professor Neyman starts banging on George's front door, waving an introduction he just wrote to publish George's paper immediately.\n"}
+,{"stream_name":"stderr","time":229.438265804,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":253.985290765,"data":"L06 [46.24s-\u003e56.00s] (9.76s) | You see, those chalkboard equations weren't homework at all—they were two open problems in statistics that nobody had ever managed to prove.\n"}
+,{"stream_name":"stderr","time":253.992571818,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":277.074517444,"data":"L07 [56.08s-\u003e65.27s] (9.18s) | Because George missed the warning that they were unsolved, he never thought to quit—and Neyman accepted both solutions as his PhD thesis.\n"}
+,{"stream_name":"stderr","time":277.081457919,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":290.495412366,"data":"L08 [65.35s-\u003e70.68s] (5.33s) | Launching the career of a math legend, all because...\n"}
+,{"stream_name":"stdout","time":290.795421752,"data":"Running faster-whisper small.en alignment on T4 GPU...\n"}
+,{"stream_name":"stderr","time":292.810379494,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":292.811104689,"data":"  File \"/kaggle/src/script.py\", line 316, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":292.811120122,"data":"    main()\n"}
+,{"stream_name":"stderr","time":292.811123349,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":292.81112641,"data":"  File \"/kaggle/src/script.py\", line 257, in main\n"}
+,{"stream_name":"stderr","time":292.811129437,"data":"    segs, _ = wm.transcribe(voice_path, word_timestamps=True, vad_filter=False)\n"}
+,{"stream_name":"stderr","time":292.811132504,"data":"              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":292.811135457,"data":"  File \"/usr/local/lib/python3.13/dist-packages/faster_whisper/transcribe.py\", line 876, in transcribe\n"}
+,{"stream_name":"stderr","time":292.811138531,"data":"    audio = decode_audio(audio, sampling_rate=sampling_rate)\n"}
+,{"stream_name":"stderr","time":292.811141532,"data":"  File \"/usr/local/lib/python3.13/dist-packages/faster_whisper/audio.py\", line 46, in decode_audio\n"}
+,{"stream_name":"stderr","time":292.8111446,"data":"    with av.open(input_file, mode=\"r\", metadata_errors=\"ignore\") as container:\n"}
+,{"stream_name":"stderr","time":292.811147702,"data":"         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":292.811150669,"data":"  File \"av/container/core.py\", line 479, in av.container.core.open\n"}
+,{"stream_name":"stderr","time":292.811153627,"data":"    def open(\n"}
+,{"stream_name":"stderr","time":292.811156546,"data":"TypeError: open() got an unexpected keyword argument 'metadata_errors'\n"}
+,{"stream_name":"stderr","time":302.871364507,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":302.871403697,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":303.105922099,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":303.105980948,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":303.891498589,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":304.432404907,"data":"[NbConvertApp] Writing 334889 bytes to __results__.html\n"}
+]

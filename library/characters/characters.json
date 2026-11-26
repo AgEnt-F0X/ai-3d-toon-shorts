@@ -1,0 +1,134 @@
+[
+  {
+    "id": "architect_wren",
+    "displayName": "Master Architect (Sir Christopher Wren)",
+    "era": "1680s_europe",
+    "outfitKey": "WREN",
+    "proportions": { "height": 1.92, "headRadius": 0.25, "torsoWidth": 0.42, "build": "adult" },
+    "palette": { "coat": "#244673", "vest": "#e8dec0", "accent": "#d8b454", "ink": "#241726" },
+    "accessories": ["wren_wig_tricorn", "cravat", "cuffs", "pocketChain", "blueprint", "quill"],
+    "expressions": ["neutral", "smirk", "sly", "proud", "grin"],
+    "sourceShort": "wren-pillars-short"
+  },
+  {
+    "id": "mayor_1689",
+    "displayName": "Town Mayor / Magistrate",
+    "era": "1680s_europe",
+    "outfitKey": "MAYOR",
+    "proportions": { "height": 1.95, "headRadius": 0.27, "torsoWidth": 0.48, "build": "stout" },
+    "palette": { "coat": "#b82d38", "vest": "#f2e5c4", "accent": "#f2ca52", "ink": "#241726" },
+    "accessories": ["mayor_wig_hat", "ermineFur", "goldCollar", "cravat", "cane", "coinbag"],
+    "expressions": ["stern", "rage", "angry_purple_fill", "alarm", "smirk"],
+    "sourceShort": "wren-pillars-short"
+  },
+  {
+    "id": "mason_1689",
+    "displayName": "Guildhall Stonemason",
+    "era": "1680s_europe",
+    "outfitKey": "MASON",
+    "proportions": { "height": 1.88, "headRadius": 0.25, "torsoWidth": 0.42, "build": "adult" },
+    "palette": { "coat": "#e5dcc8", "vest": "#4d463e", "accent": "#7a6855", "ink": "#241726" },
+    "accessories": ["mason_cap", "leatherApron", "mallet", "hammer"],
+    "expressions": ["neutral", "nervous", "awe", "grin"],
+    "sourceShort": "wren-pillars-short"
+  },
+  {
+    "id": "king_louis_xvi",
+    "displayName": "King Louis XVI",
+    "era": "1780s_france",
+    "outfitKey": "LOUIS_XVI",
+    "proportions": { "height": 1.96, "headRadius": 0.27, "torsoWidth": 0.48, "build": "stout" },
+    "palette": { "coat": "#581c87", "vest": "#fef08a", "accent": "#f2ca52", "ink": "#241726" },
+    "accessories": ["mayor_wig_hat", "ermineFur", "goldCollar", "cravat", "spyglass"],
+    "expressions": ["proud", "smirk", "alarm", "awe", "laugh"],
+    "sourceShort": "balloon-sheep-short"
+  },
+  {
+    "id": "versailles_doctor",
+    "displayName": "Royal Court Physician",
+    "era": "1780s_france",
+    "outfitKey": "DOCTOR_1700S",
+    "proportions": { "height": 1.90, "headRadius": 0.25, "torsoWidth": 0.42, "build": "adult" },
+    "palette": { "coat": "#0f172a", "vest": "#e2e8f0", "accent": "#94a3b8", "ink": "#241726" },
+    "accessories": ["wren_wig_tricorn", "cravat", "pocketChain", "quill"],
+    "expressions": ["neutral", "stern", "nervous", "alarm"],
+    "sourceShort": "balloon-sheep-short"
+  },
+  {
+    "id": "redcoat_soldier_1831",
+    "displayName": "60th Rifle / Redcoat Private",
+    "era": "1830s_britain",
+    "outfitKey": "REDCOAT_SOLDIER",
+    "proportions": { "height": 2.02, "headRadius": 0.25, "torsoWidth": 0.42, "build": "adult" },
+    "palette": { "coat": "#c8282e", "vest": "#f5efe0", "accent": "#f2ca52", "ink": "#241726" },
+    "accessories": ["shako_1831", "crossBelt", "cravat", "musket"],
+    "expressions": ["grin", "nervous", "alarm", "neutral"],
+    "sourceShort": "bridge-whistle-short"
+  },
+  {
+    "id": "redcoat_sergeant_1831",
+    "displayName": "Redcoat Drill Sergeant",
+    "era": "1830s_britain",
+    "outfitKey": "REDCOAT_SERGEANT",
+    "proportions": { "height": 2.04, "headRadius": 0.27, "torsoWidth": 0.48, "build": "stout" },
+    "palette": { "coat": "#b81d24", "vest": "#f5efe0", "accent": "#f2ca52", "ink": "#241726" },
+    "accessories": ["shako_1831", "crossBelt", "goldEpaulettes", "moustache", "pointUp"],
+    "expressions": ["stern", "rage", "angry_purple_fill", "alarm"],
+    "sourceShort": "bridge-whistle-short"
+  },
+  {
+    "id": "british_officer_1831",
+    "displayName": "War Office Inspector / Officer",
+    "era": "1830s_britain",
+    "outfitKey": "BRITISH_OFFICER",
+    "proportions": { "height": 1.94, "headRadius": 0.25, "torsoWidth": 0.42, "build": "adult" },
+    "palette": { "coat": "#1c2d4f", "vest": "#f5efe0", "accent": "#f2ca52", "ink": "#241726" },
+    "accessories": ["officer_bicorn", "goldEpaulettes", "pocketChain", "mallet", "megaphone"],
+    "expressions": ["neutral", "stern", "sly", "proud"],
+    "sourceShort": "bridge-whistle-short"
+  },
+  {
+    "id": "banker_1870s",
+    "displayName": "Victorian Bank Manager",
+    "era": "1870s_victorian",
+    "outfitKey": "BANKER_1870S",
+    "proportions": { "height": 2.01, "headRadius": 0.27, "torsoWidth": 0.48, "build": "stout" },
+    "palette": { "coat": "#1f2430", "vest": "#5a232b", "accent": "#e5c158", "ink": "#241726" },
+    "accessories": ["top_hat", "cravat", "pocketChain", "moustache", "coinbag", "scales"],
+    "expressions": ["smirk", "sly", "rage", "angry_purple_fill", "alarm"],
+    "sourceShort": "engine/kits/bank_interior"
+  },
+  {
+    "id": "grocer_1930s",
+    "displayName": "Corner Shop Grocer",
+    "era": "1930s_city",
+    "outfitKey": "GROCER_1930S",
+    "proportions": { "height": 1.85, "headRadius": 0.25, "torsoWidth": 0.42, "build": "adult" },
+    "palette": { "coat": "#f5f1e6", "vest": "#4d6b53", "accent": "#3a4a5e", "ink": "#241726" },
+    "accessories": ["cap", "leatherApron", "moustache", "scales"],
+    "expressions": ["neutral", "grin", "nervous", "rage"],
+    "sourceShort": "engine/kits/grocery_store"
+  },
+  {
+    "id": "worker_1930s",
+    "displayName": "1930s Street Pedestrian / Worker",
+    "era": "1930s_city",
+    "outfitKey": "WORKER_1930S",
+    "proportions": { "height": 1.85, "headRadius": 0.25, "torsoWidth": 0.42, "build": "adult" },
+    "palette": { "coat": "#6e5c4a", "vest": "#4a3e33", "accent": "#333947", "ink": "#241726" },
+    "accessories": ["cap"],
+    "expressions": ["neutral", "alarm", "smirk", "awe"],
+    "sourceShort": "engine/kits/street_1930s"
+  },
+  {
+    "id": "modern_tourist",
+    "displayName": "Modern Plaza Tourist",
+    "era": "2020s_modern",
+    "outfitKey": "MODERN_TOURIST",
+    "proportions": { "height": 1.84, "headRadius": 0.25, "torsoWidth": 0.42, "build": "adult" },
+    "palette": { "coat": "#e07828", "vest": "#354660", "accent": "#2d6cdf", "ink": "#241726" },
+    "accessories": ["cap", "cameraStrap", "phone"],
+    "expressions": ["awe", "grin", "laugh", "neutral"],
+    "sourceShort": "wren-pillars-short"
+  }
+]

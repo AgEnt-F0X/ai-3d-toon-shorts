@@ -1,0 +1,87 @@
+{
+  "title": "The Kingfisher Bullet Train",
+  "fps": 30,
+  "speaker": "Ryan",
+  "lines": [
+    {
+      "id": 1,
+      "beat": "hook",
+      "act": "day",
+      "min_wps": 3.20,
+      "max_wps": 3.45,
+      "gap_after": 0.09,
+      "instruct": "Crisp, confident, curious storytelling hook, clear opening diction, never rushed",
+      "text": "They shaped a fifty-foot steel bullet train nose just like a tiny bird's beak."
+    },
+    {
+      "id": 2,
+      "beat": "chaos",
+      "act": "day",
+      "min_wps": 2.95,
+      "max_wps": 3.20,
+      "gap_after": 0.11,
+      "instruct": "Natural, lively documentary narrator at comfortable conversational pace",
+      "text": "In the nineties, Japan's bullet trains blasted out of mountain tunnels with a boom heard four hundred meters away."
+    },
+    {
+      "id": 3,
+      "beat": "mockery",
+      "act": "day",
+      "min_wps": 2.95,
+      "max_wps": 3.20,
+      "gap_after": 0.12,
+      "instruct": "Frustrated, expressive resident quote at clear medium speed",
+      "text": "My windows rattle every single hour! Either make these trains quieter, or slow them down!"
+    },
+    {
+      "id": 4,
+      "beat": "stakes",
+      "act": "day",
+      "min_wps": 2.90,
+      "max_wps": 3.15,
+      "gap_after": 0.13,
+      "instruct": "Calm, serious storytelling tone, steady and clear",
+      "text": "Strict seventy-decibel noise laws trapped engineers—nobody knew how to stay fast and silent."
+    },
+    {
+      "id": 5,
+      "beat": "pivot",
+      "act": "night",
+      "min_wps": 2.70,
+      "max_wps": 2.95,
+      "gap_after": 0.12,
+      "instruct": "Slightly lower pitch, slower, intimate conspiratorial reveal tone, crystal clear",
+      "text": "You see, a blunt train inside a narrow tunnel acts like a giant plunger, compressing air until the exit explodes."
+    },
+    {
+      "id": 6,
+      "beat": "twist",
+      "act": "day",
+      "min_wps": 2.85,
+      "max_wps": 3.10,
+      "gap_after": 0.11,
+      "instruct": "Warm, intrigued storytelling tone with gentle wonder, clear pacing",
+      "text": "Then chief engineer Eiji Nakatsu, an avid birdwatcher, noticed a kingfisher diving straight into water with zero splash."
+    },
+    {
+      "id": 7,
+      "beat": "payoff",
+      "act": "golden",
+      "min_wps": 2.95,
+      "max_wps": 3.20,
+      "gap_after": 0.10,
+      "instruct": "Upbeat, appreciative documentary narrator, steady and crisp, never rushed",
+      "text": "By copying that sleek tapered beak, the new five-hundred series sliced through tunnel air silently—going ten percent faster."
+    },
+    {
+      "id": 8,
+      "beat": "loop",
+      "act": "golden",
+      "min_wps": 3.00,
+      "max_wps": 3.25,
+      "gap_after": 0.00,
+      "instruct": "Confident, declarative closing cadence with warm certainty leading cleanly into that's why",
+      "text": "While using fifteen percent less electricity on every trip—that's why..."
+    }
+  ]
+}

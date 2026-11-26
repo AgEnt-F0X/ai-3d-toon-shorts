@@ -1,0 +1,23 @@
+{
+  "name": "mine-salting-short",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --format=esm --target=es2022 --outfile=dist/bundle.js",
+    "check": "npm run build && node tools/capture.mjs check",
+    "stills": "npm run build && node tools/capture.mjs stills",
+    "sheet": "npm run build && node tools/capture.mjs sheet",
+    "render": "npm run build && node tools/capture.mjs video renders/mine-salting.mp4",
+    "render:480p": "npm run build && node tools/capture.mjs video renders/mine-salting-480p.mp4 --480p --draft"
+  },
+  "dependencies": {
+    "postprocessing": "6.37.2",
+    "three": "0.175.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.175.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2"
+  }
+}
