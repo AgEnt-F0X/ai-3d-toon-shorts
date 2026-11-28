@@ -1,0 +1,79 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H99000000,-1,0,0,0,100,100,0,0,1,8,2,2,160,160,445,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.05,0:00:00.44,Cap,,0,0,0,,In 1967,
+Dialogue: 0,0:00:00.44,0:00:01.22,Cap,,0,0,0,,Sweden forced
+Dialogue: 0,0:00:01.22,0:00:01.74,Cap,,0,0,0,,the whole
+Dialogue: 0,0:00:01.74,0:00:02.32,Cap,,0,0,0,,country to
+Dialogue: 0,0:00:02.32,0:00:03.03,Cap,,0,0,0,,switch sides
+Dialogue: 0,0:00:03.03,0:00:03.36,Cap,,0,0,0,,of the
+Dialogue: 0,0:00:03.36,0:00:03.75,Cap,,0,0,0,,road in
+Dialogue: 0,0:00:03.75,0:00:04.41,Cap,,0,0,0,,one minute.
+Dialogue: 0,0:00:04.56,0:00:05.18,Cap,,0,0,0,,They drove
+Dialogue: 0,0:00:05.18,0:00:05.52,Cap,,0,0,0,,on the
+Dialogue: 0,0:00:05.52,0:00:05.79,Cap,,0,0,0,,left,
+Dialogue: 0,0:00:05.79,0:00:06.14,Cap,,0,0,0,,yet 90%
+Dialogue: 0,0:00:06.14,0:00:06.54,Cap,,0,0,0,,of cars
+Dialogue: 0,0:00:06.54,0:00:07.30,Cap,,0,0,0,,had steering
+Dialogue: 0,0:00:07.30,0:00:07.84,Cap,,0,0,0,,wheels on
+Dialogue: 0,0:00:07.84,0:00:08.32,Cap,,0,0,0,,the left
+Dialogue: 0,0:00:08.32,0:00:09.07,Cap,,0,0,0,,making every
+Dialogue: 0,0:00:09.07,0:00:09.82,Cap,,0,0,0,,pass totally
+Dialogue: 0,0:00:09.82,0:00:10.24,Cap,,0,0,0,,blind.
+Dialogue: 0,0:00:10.35,0:00:10.64,Cap,,0,0,0,,83% of
+Dialogue: 0,0:00:10.64,0:00:11.37,Cap,,0,0,0,,voters said
+Dialogue: 0,0:00:11.37,0:00:11.52,Cap,,0,0,0,,no.
+Dialogue: 0,0:00:11.52,0:00:12.47,Cap,,0,0,0,,The government
+Dialogue: 0,0:00:12.47,0:00:13.27,Cap,,0,0,0,,shrugged and
+Dialogue: 0,0:00:13.27,0:00:13.64,Cap,,0,0,0,,did it
+Dialogue: 0,0:00:13.64,0:00:14.15,Cap,,0,0,0,,anyway.
+Dialogue: 0,0:00:14.38,0:00:15.04,Cap,,0,0,0,,They printed
+Dialogue: 0,0:00:15.04,0:00:15.63,Cap,,0,0,0,,warnings on
+Dialogue: 0,0:00:15.63,0:00:16.29,Cap,,0,0,0,,milk bottles,
+Dialogue: 0,0:00:16.29,0:00:16.77,Cap,,0,0,0,,played a
+Dialogue: 0,0:00:16.77,0:00:17.25,Cap,,0,0,0,,hit radio
+Dialogue: 0,0:00:17.25,0:00:17.49,Cap,,0,0,0,,song,
+Dialogue: 0,0:00:17.49,0:00:18.08,Cap,,0,0,0,,and covered
+Dialogue: 0,0:00:18.08,0:00:18.44,Cap,,0,0,0,,350,000
+Dialogue: 0,0:00:18.44,0:00:18.92,Cap,,0,0,0,,new signs
+Dialogue: 0,0:00:18.92,0:00:19.34,Cap,,0,0,0,,in black
+Dialogue: 0,0:00:19.34,0:00:19.65,Cap,,0,0,0,,bags.
+Dialogue: 0,0:00:19.76,0:00:20.10,Cap,,0,0,0,,At 4:50
+Dialogue: 0,0:00:20.10,0:00:20.24,Cap,,0,0,0,,A.M.,
+Dialogue: 0,0:00:20.24,0:00:21.48,Cap,,0,0,0,,loudspeakers blared
+Dialogue: 0,0:00:21.48,0:00:22.02,Cap,,0,0,0,,and every
+Dialogue: 0,0:00:22.02,0:00:22.71,Cap,,0,0,0,,car stopped
+Dialogue: 0,0:00:22.71,0:00:23.06,Cap,,0,0,0,,dead.
+Dialogue: 0,0:00:23.16,0:00:23.97,Cap,,0,0,0,,Workers ripped
+Dialogue: 0,0:00:23.97,0:00:24.34,Cap,,0,0,0,,off the
+Dialogue: 0,0:00:24.34,0:00:24.59,Cap,,0,0,0,,bags,
+Dialogue: 0,0:00:24.59,0:00:25.33,Cap,,0,0,0,,drivers crept
+Dialogue: 0,0:00:25.33,0:00:25.70,Cap,,0,0,0,,over to
+Dialogue: 0,0:00:25.70,0:00:26.20,Cap,,0,0,0,,the right
+Dialogue: 0,0:00:26.20,0:00:26.44,Cap,,0,0,0,,lane,
+Dialogue: 0,0:00:26.44,0:00:26.76,Cap,,0,0,0,,and at
+Dialogue: 0,0:00:26.76,0:00:27.31,Cap,,0,0,0,,five sharp,
+Dialogue: 0,0:00:27.31,0:00:28.12,Cap,,0,0,0,,traffic rolled
+Dialogue: 0,0:00:28.12,0:00:28.51,Cap,,0,0,0,,again.
+Dialogue: 0,0:00:28.78,0:00:28.98,Cap,,0,0,0,,Wait...
+Dialogue: 0,0:00:28.98,0:00:29.63,Cap,,0,0,0,,didn't everyone
+Dialogue: 0,0:00:29.63,0:00:29.88,Cap,,0,0,0,,crash?
+Dialogue: 0,0:00:29.88,0:00:30.28,Cap,,0,0,0,,Actually,
+Dialogue: 0,0:00:30.28,0:00:30.91,Cap,,0,0,0,,the opposite.
+Dialogue: 0,0:00:31.17,0:00:31.95,Cap,,0,0,0,,Monday's accidents
+Dialogue: 0,0:00:31.95,0:00:32.49,Cap,,0,0,0,,dropped with
+Dialogue: 0,0:00:32.49,0:00:32.93,Cap,,0,0,0,,zero fatal
+Dialogue: 0,0:00:32.93,0:00:33.61,Cap,,0,0,0,,crashes because
+Dialogue: 0,0:00:33.61,0:00:34.15,Cap,,0,0,0,,everyone was
+Dialogue: 0,0:00:34.15,0:00:34.73,Cap,,0,0,0,,too terrified
+Dialogue: 0,0:00:34.73,0:00:35.16,Cap,,0,0,0,,to speed.

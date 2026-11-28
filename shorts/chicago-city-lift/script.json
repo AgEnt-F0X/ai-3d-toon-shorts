@@ -1,0 +1,98 @@
+{
+  "title": "The City That Lifted Itself",
+  "topic": "1856-1861 Chicago raising entire brick blocks and a 6-story hotel with 6,000 jackscrews",
+  "lead": 0.05,
+  "outro": 0.35,
+  "loop": true,
+  "gap": 0.14,
+  "lines": [
+    {
+      "id": 1,
+      "beat": "hotel_rising_hook",
+      "light": "day",
+      "emotion": "urgent_hook",
+      "speed": 1.24,
+      "pitch_semi": 0.5,
+      "gain_db": 0.4,
+      "gap_after": 0.14,
+      "text": "In 1861, workers lifted a six-story brick hotel six feet into the air—while guests kept eating inside."
+    },
+    {
+      "id": 2,
+      "beat": "swampy_mud_crisis",
+      "light": "day",
+      "emotion": "rising_tension",
+      "speed": 1.32,
+      "pitch_semi": 0.0,
+      "gain_db": 0.0,
+      "gap_after": 0.16,
+      "text": "Early Chicago sat on swampy clay. Streets turned into boot-swallowing mud, sewage couldn't drain, and cholera killed six percent of residents."
+    },
+    {
+      "id": 3,
+      "beat": "engineer_pitch",
+      "light": "golden",
+      "emotion": "ultimatum_sly",
+      "speed": 1.28,
+      "pitch_semi": 0.3,
+      "gain_db": 0.2,
+      "gap_after": 0.16,
+      "text": "So the chief engineer pitched a wild fix: lay sewer pipes on top of the streets, bury them—and jack up the entire city."
+    },
+    {
+      "id": 4,
+      "beat": "block_jackscrews",
+      "light": "day",
+      "emotion": "intimate_reveal",
+      "speed": 1.21,
+      "pitch_semi": -0.2,
+      "gain_db": 0.2,
+      "gap_after": 0.14,
+      "text": "In 1860, six hundred men crawled under a thirty-five-thousand-ton city block with six thousand giant jackscrews."
+    },
+    {
+      "id": 5,
+      "beat": "whistle_turn_sync",
+      "light": "day",
+      "emotion": "mock_triumph",
+      "speed": 1.26,
+      "pitch_semi": 0.4,
+      "gain_db": 0.3,
+      "gap_after": 0.16,
+      "text": "On every whistle blow, each man gave his screw one tiny turn together—raising the whole block nearly five feet in five days."
+    },
+    {
+      "id": 6,
+      "beat": "hotel_tea_sipping",
+      "light": "golden",
+      "emotion": "sly_punch",
+      "speed": 1.24,
+      "pitch_semi": 0.2,
+      "gain_db": 0.1,
+      "gap_after": 0.26,
+      "text": "Next came the six-story hotel. Five hundred men lifted it six feet while guests kept sipping tea."
+    },
+    {
+      "id": 7,
+      "beat": "baffled_checkout",
+      "light": "day",
+      "emotion": "character_shout",
+      "speed": 1.22,
+      "pitch_semi": 1.4,
+      "gain_db": 0.6,
+      "gap_after": 0.16,
+      "text": "Wait... weren't these windows at eye level yesterday? Why do the front steps keep growing?"
+    },
+    {
+      "id": 8,
+      "beat": "elevated_finale",
+      "light": "golden",
+      "emotion": "loop_connector",
+      "speed": 1.18,
+      "pitch_semi": 0.3,
+      "gain_db": 0.3,
+      "gap_after": 0.0,
+      "text": "Not one window cracked—and Chicago literally lifted itself out of the mud."
+    }
+  ]
+}

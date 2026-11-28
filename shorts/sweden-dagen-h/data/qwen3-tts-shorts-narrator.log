@@ -1,0 +1,46 @@
+[{"stream_name":"stderr","time":56.845341395,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":56.845398176,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":56.845402368,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":108.725849797,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":108.725901244,"data":"I0000 00:00:1795785097.178732       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":115.744641722,"data":"\n"}
+,{"stream_name":"stdout","time":115.744676275,"data":"********\n"}
+,{"stream_name":"stdout","time":115.74468056,"data":"Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.\n"}
+,{"stream_name":"stdout","time":115.744684059,"data":"********\n"}
+,{"stream_name":"stdout","time":115.744687056,"data":" \n"}
+,{"stream_name":"stderr","time":115.747336901,"data":"/bin/sh: 1: sox: not found\n"}
+,{"stream_name":"stderr","time":115.747693846,"data":"WARNING:sox:SoX could not be found!\n"}
+,{"stream_name":"stderr","time":115.747712421,"data":"\n"}
+,{"stream_name":"stderr","time":115.74771713,"data":"    If you do not have SoX, proceed here:\n"}
+,{"stream_name":"stderr","time":115.747721605,"data":"     - - - http://sox.sourceforge.net/ - - -\n"}
+,{"stream_name":"stderr","time":115.747727104,"data":"\n"}
+,{"stream_name":"stderr","time":115.747732116,"data":"    If you do (or think that you should) have SoX, double-check your\n"}
+,{"stream_name":"stderr","time":115.747737665,"data":"    path variables.\n"}
+,{"stream_name":"stderr","time":115.747742841,"data":"    \n"}
+,{"stream_name":"stdout","time":118.717194426,"data":"Loading Qwen3-TTS 1.7B-CustomVoice on cuda:0 float16...\n"}
+,{"stream_name":"stderr","time":146.273401363,"data":"\rFetching 4 files:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rFetching 4 files:  25%|██▌       | 1/4 [00:00\u003c00:00,  4.58it/s]\rFetching 4 files:  75%|███████▌  | 3/4 [00:01\u003c00:00,  1.68it/s]\rFetching 4 files: 100%|██████████| 4/4 [00:01\u003c00:00,  2.39it/s]\n"}
+,{"stream_name":"stdout","time":151.719308093,"data":"Loading faster-whisper small.en int8...\n"}
+,{"stream_name":"stderr","time":156.395766778,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":194.180555486,"data":"L1 (stockholm_hook): 4.37s (3.66 wps) | HEARD: In 1967, Sweden forced the whole country to switch sides of the road in one minute.\n"}
+,{"stream_name":"stderr","time":194.191170444,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":219.687307721,"data":"L2 (blind_pass_problem): 5.64s (3.55 wps) | HEARD: They drove on the left, yet 90 % of cars had steering wheels on the left, making every pass totally blind.\n"}
+,{"stream_name":"stderr","time":219.694904454,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":243.429466246,"data":"L3 (referendum_shrug): 3.88s (3.10 wps) | HEARD: 83 % of voters said no. The government shrugged and did it anyway.\n"}
+,{"stream_name":"stderr","time":243.437633402,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":267.532132328,"data":"L4 (prep_blitz): 5.22s (3.64 wps) | HEARD: They printed warnings on milk bottles, played a hit radio song and covered 350 ,000 new signs in black bags.\n"}
+,{"stream_name":"stderr","time":267.539995299,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":288.4090995,"data":"L5 (dawn_freeze): 3.25s (3.07 wps) | HEARD: At 4 .50 AM, loudspeakers blared and every car stopped dead.\n"}
+,{"stream_name":"stderr","time":288.416954553,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":311.826976251,"data":"L6 (five_am_crossover): 5.35s (3.55 wps) | HEARD: Workers ripped off the bags, drivers crept over to the right lane, and at five sharp, traffic rolled again.\n"}
+,{"stream_name":"stderr","time":311.834645187,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":327.305301919,"data":"L7 (expectant_twist): 2.25s (3.11 wps) | HEARD: Wait, didn't everyone crash? Actually, the opposite.\n"}
+,{"stream_name":"stderr","time":327.313692752,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":347.304456008,"data":"L8 (terrified_finale): 4.01s (3.49 wps) | HEARD: Monday's accidents dropped with zero fatal crashes because everyone was too terrified to speed.\n"}
+,{"stream_name":"stdout","time":347.341209689,"data":"DONE: 35.53s, 117 words, 1066 frames\n"}
+,{"stream_name":"stderr","time":361.086620566,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":361.086652221,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":361.438497724,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":361.438560541,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":362.313274295,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":362.890481328,"data":"[NbConvertApp] Writing 331413 bytes to __results__.html\n"}
+]

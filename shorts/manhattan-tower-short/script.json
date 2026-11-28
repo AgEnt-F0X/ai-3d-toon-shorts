@@ -1,0 +1,93 @@
+{
+  "title": "The 59-Story Tower That Almost Blew Over",
+  "topic": "Manhattan mid-wall stilt skyscraper wind-load crisis and secret midnight weld reinforcement",
+  "lead": 0.05,
+  "outro": 0.30,
+  "loop": true,
+  "gap": 0.12,
+  "lines": [
+    {
+      "id": 1,
+      "beat": "hook",
+      "light": "day",
+      "emotion": "urgent_hook",
+      "speed": 1.16,
+      "pitch_semi": 0.0,
+      "gain_db": 0.4,
+      "text": "This fifty-nine-story skyscraper stood on four giant stilts—and it almost blew straight over."
+    },
+    {
+      "id": 2,
+      "beat": "church_cantilever",
+      "light": "day",
+      "emotion": "rising_tension",
+      "speed": 1.25,
+      "pitch_semi": 0.0,
+      "gain_db": 0.0,
+      "text": "To fit a corner church underneath, the chief engineer put the stilts mid-wall instead of at the corners."
+    },
+    {
+      "id": 3,
+      "beat": "student_call",
+      "light": "day",
+      "emotion": "rising_tension",
+      "speed": 1.18,
+      "pitch_semi": 0.0,
+      "gain_db": 0.2,
+      "text": "One year later, a college student called with a scary question: what happens if wind hits diagonally at forty-five degrees?"
+    },
+    {
+      "id": 4,
+      "beat": "twist_bolts",
+      "light": "night",
+      "emotion": "ultimatum_sly",
+      "speed": 1.15,
+      "pitch_semi": 0.0,
+      "gain_db": 0.0,
+      "split_pause": 0.34,
+      "part_a": "He ran the math late that night",
+      "part_b": "and realized the builders had quietly swapped his welded joints for bolts.",
+      "text": "He ran the math late that night... and realized the builders had quietly swapped his welded joints for bolts."
+    },
+    {
+      "id": 5,
+      "beat": "cutaway_shear",
+      "light": "night",
+      "emotion": "intimate_reveal",
+      "speed": 1.16,
+      "pitch_semi": 0.0,
+      "gain_db": 0.2,
+      "text": "A diagonal storm would spike the wind load by forty percent, snapping those bolts and toppling the tower onto Midtown."
+    },
+    {
+      "id": 6,
+      "beat": "hurricane_storm",
+      "light": "night",
+      "emotion": "character_shout",
+      "speed": 1.22,
+      "pitch_semi": 0.0,
+      "gain_db": 0.5,
+      "text": "Worse yet, a massive hurricane was already barreling straight toward New York City."
+    },
+    {
+      "id": 7,
+      "beat": "secret_weld",
+      "light": "night",
+      "emotion": "sly_punch",
+      "speed": 1.26,
+      "pitch_semi": 0.0,
+      "gain_db": 0.1,
+      "text": "To prevent panic, crews snuck in every night after office hours, welding thick steel plates over two hundred joints behind hidden curtains."
+    },
+    {
+      "id": 8,
+      "beat": "loop_payoff",
+      "light": "golden",
+      "emotion": "loop_connector",
+      "speed": 1.14,
+      "pitch_semi": 0.0,
+      "gain_db": 0.3,
+      "text": "The hurricane turned out to sea just in time—and the city didn't find out for seventeen years."
+    }
+  ]
+}

@@ -238,7 +238,7 @@ export function renderPlacedActor(
     tilt: (p.opts.tilt ?? 0) + live.bodyTilt * 0.35,
   };
 
-  const key = `${p.id}|${p.outfit.jacket}|${mergedOpts.expr ?? "neutral"}|${mergedOpts.mode ?? "stand"}|${Math.round((mergedOpts.phase ?? 0) * 20)}|${Math.round(talk * 10)}|${Math.round((mergedOpts.purpleLevel ?? 0) * 20)}|${Math.round(sac.look * 10)}`;
+  const key = `${p.id}|${p.outfit.jacket}|${mergedOpts.expr ?? "neutral"}|${mergedOpts.mode ?? "stand"}|${mergedOpts.prop ?? "none"}|${mergedOpts.visor ? 1 : 0}|${mergedOpts.blink ?? 0}|${Math.round((mergedOpts.phase ?? 0) * 20)}|${Math.round(talk * 10)}|${Math.round((mergedOpts.purpleLevel ?? 0) * 20)}|${Math.round(sac.look * 10)}`;
   actor.r = pool.req(key, 600, 1000, 1, (pen) => drawCharacter(pen, p.outfit, mergedOpts));
 
   const sc = p.scale ?? 1.0;

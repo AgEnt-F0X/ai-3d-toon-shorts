@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "a": 0,
+    "b": 135,
+    "light": "day",
+    "note": "stockholm_hook"
+  },
+  {
+    "id": 2,
+    "a": 135,
+    "b": 308,
+    "light": "day",
+    "note": "blind_pass_problem"
+  },
+  {
+    "id": 3,
+    "a": 308,
+    "b": 429,
+    "light": "golden",
+    "note": "referendum_shrug"
+  },
+  {
+    "id": 4,
+    "a": 429,
+    "b": 590,
+    "light": "day",
+    "note": "prep_blitz"
+  },
+  {
+    "id": 5,
+    "a": 590,
+    "b": 693,
+    "light": "night",
+    "note": "dawn_freeze"
+  },
+  {
+    "id": 6,
+    "a": 693,
+    "b": 859,
+    "light": "day",
+    "note": "five_am_crossover"
+  },
+  {
+    "id": 7,
+    "a": 859,
+    "b": 933,
+    "light": "day",
+    "note": "expectant_twist"
+  },
+  {
+    "id": 8,
+    "a": 933,
+    "b": 1066,
+    "light": "golden",
+    "note": "terrified_finale"
+  }
+]

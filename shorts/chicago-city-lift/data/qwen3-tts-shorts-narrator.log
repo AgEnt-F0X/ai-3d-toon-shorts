@@ -1,0 +1,46 @@
+[{"stream_name":"stderr","time":34.21782706,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":34.217864243,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":34.21787061,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":70.77448497500001,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":70.774536927,"data":"I0000 00:00:1795716877.673296       8 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":76.205624797,"data":"\n"}
+,{"stream_name":"stdout","time":76.205679326,"data":"********\n"}
+,{"stream_name":"stdout","time":76.205685936,"data":"Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.\n"}
+,{"stream_name":"stdout","time":76.205691152,"data":"********\n"}
+,{"stream_name":"stdout","time":76.205695269,"data":" \n"}
+,{"stream_name":"stderr","time":76.208264833,"data":"/bin/sh: 1: sox: not found\n"}
+,{"stream_name":"stderr","time":76.208594833,"data":"WARNING:sox:SoX could not be found!\n"}
+,{"stream_name":"stderr","time":76.208613085,"data":"\n"}
+,{"stream_name":"stderr","time":76.208619281,"data":"    If you do not have SoX, proceed here:\n"}
+,{"stream_name":"stderr","time":76.20862452,"data":"     - - - http://sox.sourceforge.net/ - - -\n"}
+,{"stream_name":"stderr","time":76.208629681,"data":"\n"}
+,{"stream_name":"stderr","time":76.208634444,"data":"    If you do (or think that you should) have SoX, double-check your\n"}
+,{"stream_name":"stderr","time":76.20864015,"data":"    path variables.\n"}
+,{"stream_name":"stderr","time":76.208645577,"data":"    \n"}
+,{"stream_name":"stdout","time":78.599645478,"data":"Loading Qwen3-TTS 1.7B-CustomVoice on cuda:0 float16...\n"}
+,{"stream_name":"stderr","time":106.927871327,"data":"\rFetching 4 files:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rFetching 4 files:  25%|██▌       | 1/4 [00:00\u003c00:00,  4.75it/s]\rFetching 4 files:  75%|███████▌  | 3/4 [00:02\u003c00:00,  1.15it/s]\rFetching 4 files: 100%|██████████| 4/4 [00:02\u003c00:00,  1.67it/s]\n"}
+,{"stream_name":"stdout","time":111.982907918,"data":"Loading faster-whisper small.en int8...\n"}
+,{"stream_name":"stderr","time":117.47084248,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":148.245501391,"data":"Line 1 (hotel_rising_hook): 6.18s, 2.91 wps\n"}
+,{"stream_name":"stderr","time":148.253332549,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":175.18559165,"data":"Line 2 (swampy_mud_crisis): 6.97s, 3.01 wps\n"}
+,{"stream_name":"stderr","time":175.193295583,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":202.737910726,"data":"Line 3 (engineer_pitch): 7.23s, 3.32 wps\n"}
+,{"stream_name":"stderr","time":202.74546626,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":233.279377141,"data":"Line 4 (block_jackscrews): 8.33s, 1.92 wps\n"}
+,{"stream_name":"stderr","time":233.287325315,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":268.397906532,"data":"Line 5 (whistle_turn_sync): 9.76s, 2.36 wps\n"}
+,{"stream_name":"stderr","time":268.407072284,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":290.222501648,"data":"Line 6 (hotel_tea_sipping): 5.57s, 3.05 wps\n"}
+,{"stream_name":"stderr","time":290.230794344,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":315.995580018,"data":"Line 7 (baffled_checkout): 6.80s, 2.21 wps\n"}
+,{"stream_name":"stderr","time":316.003019367,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":333.985335745,"data":"Line 8 (elevated_finale): 4.42s, 2.94 wps\n"}
+,{"stream_name":"stdout","time":352.915597505,"data":"DONE: 56.84s, 150 words, 1706 frames\n"}
+,{"stream_name":"stderr","time":362.50035822,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":362.500388979,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":362.735198023,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":362.735225665,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":363.601326378,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":364.150216756,"data":"[NbConvertApp] Writing 325884 bytes to __results__.html\n"}
+]

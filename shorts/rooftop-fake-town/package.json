@@ -1,0 +1,23 @@
+{
+  "name": "rooftop-fake-town",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --format=esm --target=es2022 --alias:engine=../../engine --outfile=dist/bundle.js",
+    "gates": "esbuild src/run_gates.ts --bundle --platform=node --format=esm --alias:engine=../../engine --outfile=dist/run_gates.mjs && node dist/run_gates.mjs",
+    "check": "npm run build && node ../../engine/tools/capture.mjs check",
+    "stills": "npm run build && node ../../engine/tools/capture.mjs stills",
+    "sheet": "npm run build && node ../../engine/tools/capture.mjs sheet",
+    "render": "npm run build && node ../../engine/tools/capture.mjs video renders/v1.mp4"
+  },
+  "dependencies": {
+    "postprocessing": "6.37.2",
+    "three": "0.175.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.175.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2"
+  }
+}

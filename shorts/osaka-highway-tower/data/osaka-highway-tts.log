@@ -1,0 +1,48 @@
+[{"stream_name":"stderr","time":51.876291439,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":51.876341585,"data":"ydata-profiling 4.18.4 requires scipy\u003c1.17,\u003e=1.8, but you have scipy 1.18.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":51.876348799,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":51.876353739,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":70.765002782,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":70.765049984,"data":"I0000 00:00:1795869205.412937       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":86.954514,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":86.954555861,"data":"I0000 00:00:1795869221.603494       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":91.452935422,"data":"WARNING:torchao.kernel.intmm:Warning: Detected no triton, on systems without Triton certain kernels will not work\n"}
+,{"stream_name":"stdout","time":92.979716591,"data":"\n"}
+,{"stream_name":"stdout","time":92.979751583,"data":"********\n"}
+,{"stream_name":"stdout","time":92.979758505,"data":"Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.\n"}
+,{"stream_name":"stdout","time":92.979765791,"data":"********\n"}
+,{"stream_name":"stdout","time":92.979771461,"data":" \n"}
+,{"stream_name":"stderr","time":92.982762927,"data":"/bin/sh: 1: sox: not found\n"}
+,{"stream_name":"stderr","time":92.983163024,"data":"WARNING:sox:SoX could not be found!\n"}
+,{"stream_name":"stderr","time":92.983187982,"data":"\n"}
+,{"stream_name":"stderr","time":92.983195243,"data":"    If you do not have SoX, proceed here:\n"}
+,{"stream_name":"stderr","time":92.983228396,"data":"     - - - http://sox.sourceforge.net/ - - -\n"}
+,{"stream_name":"stderr","time":92.983234177,"data":"\n"}
+,{"stream_name":"stderr","time":92.983239483,"data":"    If you do (or think that you should) have SoX, double-check your\n"}
+,{"stream_name":"stderr","time":92.983245556,"data":"    path variables.\n"}
+,{"stream_name":"stderr","time":92.983251393,"data":"    \n"}
+,{"stream_name":"stderr","time":125.81264957,"data":"\rFetching 4 files:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rFetching 4 files:  25%|██▌       | 1/4 [00:00\u003c00:00,  3.76it/s]\rFetching 4 files:  75%|███████▌  | 3/4 [00:01\u003c00:00,  1.49it/s]\rFetching 4 files: 100%|██████████| 4/4 [00:01\u003c00:00,  2.12it/s]\n"}
+,{"stream_name":"stderr","time":135.475470748,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":194.854889182,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":253.527763343,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":303.057715202,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":362.080283966,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":408.517861186,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":452.636331408,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stderr","time":497.408443069,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":577.548473803,"data":"DONE 33.79 s words 123\n"}
+,{"stream_name":"stdout","time":577.548534981,"data":"01_hook 3.76 wps\n"}
+,{"stream_name":"stdout","time":577.548542564,"data":"02_conflict 3.7 wps\n"}
+,{"stream_name":"stdout","time":577.548548438,"data":"03_compromise 3.69 wps\n"}
+,{"stream_name":"stdout","time":577.548553412,"data":"04_cutaway 3.65 wps\n"}
+,{"stream_name":"stdout","time":577.548558761,"data":"05_soundproof 3.69 wps\n"}
+,{"stream_name":"stdout","time":577.548564238,"data":"06_elevator 3.54 wps\n"}
+,{"stream_name":"stdout","time":577.548569551,"data":"07_tenant 3.6 wps\n"}
+,{"stream_name":"stdout","time":577.548575193,"data":"08_payoff 3.65 wps\n"}
+,{"stream_name":"stderr","time":584.467328316,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":584.467372763,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":584.769330309,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":584.769363968,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":585.784282418,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":586.80579555,"data":"[NbConvertApp] Writing 321706 bytes to __results__.html\n"}
+]

@@ -1,0 +1,57 @@
+[{"stream_name":"stderr","time":38.318260401,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":38.318301963,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":38.318306997,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":75.06484842,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":75.064885439,"data":"I0000 00:00:1795810929.337654       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":80.591611711,"data":"\n"}
+,{"stream_name":"stdout","time":80.591640019,"data":"********\n"}
+,{"stream_name":"stdout","time":80.591646508,"data":"Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.\n"}
+,{"stream_name":"stdout","time":80.591652068,"data":"********\n"}
+,{"stream_name":"stdout","time":80.591656987,"data":" \n"}
+,{"stream_name":"stderr","time":80.59459207,"data":"/bin/sh: 1: sox: not found\n"}
+,{"stream_name":"stderr","time":80.59486913,"data":"WARNING:sox:SoX could not be found!\n"}
+,{"stream_name":"stderr","time":80.594888208,"data":"\n"}
+,{"stream_name":"stderr","time":80.594894029,"data":"    If you do not have SoX, proceed here:\n"}
+,{"stream_name":"stderr","time":80.594899816,"data":"     - - - http://sox.sourceforge.net/ - - -\n"}
+,{"stream_name":"stderr","time":80.594905594,"data":"\n"}
+,{"stream_name":"stderr","time":80.594910737,"data":"    If you do (or think that you should) have SoX, double-check your\n"}
+,{"stream_name":"stderr","time":80.594916381,"data":"    path variables.\n"}
+,{"stream_name":"stderr","time":80.594921202,"data":"    \n"}
+,{"stream_name":"stdout","time":83.085953536,"data":"Loading Qwen3-TTS 1.7B-CustomVoice on cuda:0 float16...\n"}
+,{"stream_name":"stderr","time":110.489797295,"data":"\rFetching 4 files:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rFetching 4 files:  25%|██▌       | 1/4 [00:00\u003c00:00,  4.78it/s]\rFetching 4 files:  75%|███████▌  | 3/4 [00:01\u003c00:00,  1.43it/s]\rFetching 4 files: 100%|██████████| 4/4 [00:01\u003c00:00,  2.05it/s]\n"}
+,{"stream_name":"stdout","time":116.56647459,"data":"Loading faster-whisper small.en int8...\n"}
+,{"stream_name":"stderr","time":122.146315266,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":151.95801474,"data":"  [Retry 1] L1 max_gap=0.52s heard: 'in 1942, engineers hit a huge airplane factory by building a fake town on its roof.'\n"}
+,{"stream_name":"stderr","time":151.966228987,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":178.145919235,"data":"  [Retry 2] L1 max_gap=0.44s heard: 'in 1942, engineers hit a huge airplane factory by building a fake town on its roof.'\n"}
+,{"stream_name":"stderr","time":178.154099123,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":202.520066054,"data":"  [Retry 3] L1 max_gap=0.56s heard: 'in 1942, engineers hit a huge airplane factory by building a fake town on its roof.'\n"}
+,{"stream_name":"stderr","time":202.528309234,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":232.538818042,"data":"  [Retry 4] L1 max_gap=0.40s heard: 'in 1942, engineers hit a huge airplane factory by building a fake town on its roof.'\n"}
+,{"stream_name":"stdout","time":232.539729805,"data":"L1 (rooftop_hook): 4.73s (3.59 wps) | HEARD: In 1942, engineers hit a huge airplane factory by building a fake town on its roof.\n"}
+,{"stream_name":"stderr","time":232.547838235,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":254.075982751,"data":"  [Retry 1] L2 max_gap=0.44s heard: 'inside, 30 ,000 workers build 300 planes a month, an easy target from above.'\n"}
+,{"stream_name":"stderr","time":254.084554402,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":286.847671632,"data":"  [Retry 2] L2 max_gap=0.40s heard: 'inside, 30 ,000 workers built 300 planes a month, an easy target from above.'\n"}
+,{"stream_name":"stderr","time":286.856055928,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":314.361375155,"data":"L2 (hangar_scale): 4.22s (3.55 wps) | HEARD: Inside, 30 ,000 workers build 300 planes a month, an easy target from above.\n"}
+,{"stream_name":"stderr","time":314.369611583,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":332.994251598,"data":"L3 (hollywood_plan): 3.67s (3.54 wps) | HEARD: So Hollywood set designers turned 26 acres of roof into a fake suburb.\n"}
+,{"stream_name":"stderr","time":333.002870248,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":358.895237437,"data":"L4 (wild_miniatures): 4.52s (3.54 wps) | HEARD: They built canvas houses under six feet tall, feathered wire trees, and vents painted like hydrants.\n"}
+,{"stream_name":"stderr","time":358.905818073,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":394.887199928,"data":"L5 (two_layer_cutaway): 5.73s (2.97 wps) | HEARD: From high up, it looked like parked cars and quiet lawns, while giant planes assembled right underneath.\n"}
+,{"stream_name":"stderr","time":394.897302257,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":421.309623331,"data":"L6 (breaks_twist): 4.64s (3.45 wps) | HEARD: To fool spy planes, workers even walked the fake streets on break, towering over tiny roofs.\n"}
+,{"stream_name":"stderr","time":421.325596345,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":435.315263307,"data":"L7 (street_signs_stroll): 2.91s (3.44 wps) | HEARD: They even named the corner Synthetic Street in Burlap Boulevard.\n"}
+,{"stream_name":"stderr","time":435.323401357,"data":"Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.\n"}
+,{"stream_name":"stdout","time":460.830936774,"data":"L8 (secret_finale): 4.58s (3.50 wps) | HEARD: No bomber ever came, yet 30 ,000 workers kept this rooftop town secret for three years.\n"}
+,{"stream_name":"stdout","time":460.871663218,"data":"DONE: 36.56s, 116 words, 1097 frames\n"}
+,{"stream_name":"stderr","time":470.490921696,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":470.490955928,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":470.743696886,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":470.743729009,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":471.697782758,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":472.309725028,"data":"[NbConvertApp] Writing 335695 bytes to __results__.html\n"}
+]

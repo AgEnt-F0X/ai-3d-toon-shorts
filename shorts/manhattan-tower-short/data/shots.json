@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "a": 0,
+    "b": 148,
+    "light": "day",
+    "note": "hook"
+  },
+  {
+    "id": 2,
+    "a": 148,
+    "b": 270,
+    "light": "day",
+    "note": "church_cantilever"
+  },
+  {
+    "id": 3,
+    "a": 270,
+    "b": 464,
+    "light": "day",
+    "note": "student_call"
+  },
+  {
+    "id": 4,
+    "a": 464,
+    "b": 615,
+    "light": "night",
+    "note": "twist_bolts"
+  },
+  {
+    "id": 5,
+    "a": 615,
+    "b": 800,
+    "light": "night",
+    "note": "cutaway_shear"
+  },
+  {
+    "id": 6,
+    "a": 800,
+    "b": 896,
+    "light": "night",
+    "note": "hurricane_storm"
+  },
+  {
+    "id": 7,
+    "a": 896,
+    "b": 1073,
+    "light": "night",
+    "note": "secret_weld"
+  },
+  {
+    "id": 8,
+    "a": 1073,
+    "b": 1225,
+    "light": "golden",
+    "note": "loop_payoff"
+  }
+]

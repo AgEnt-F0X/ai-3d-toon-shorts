@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "a": 0,
+    "b": 169,
+    "light": "day",
+    "note": "hotel_rising_hook"
+  },
+  {
+    "id": 2,
+    "a": 169,
+    "b": 344,
+    "light": "night",
+    "note": "swampy_mud_crisis"
+  },
+  {
+    "id": 3,
+    "a": 344,
+    "b": 546,
+    "light": "golden",
+    "note": "engineer_pitch"
+  },
+  {
+    "id": 4,
+    "a": 546,
+    "b": 694,
+    "light": "day",
+    "note": "block_jackscrews"
+  },
+  {
+    "id": 5,
+    "a": 694,
+    "b": 893,
+    "light": "day",
+    "note": "whistle_turn_sync"
+  },
+  {
+    "id": 6,
+    "a": 893,
+    "b": 1041,
+    "light": "golden",
+    "note": "hotel_tea_sipping"
+  },
+  {
+    "id": 7,
+    "a": 1041,
+    "b": 1181,
+    "light": "day",
+    "note": "baffled_checkout"
+  },
+  {
+    "id": 8,
+    "a": 1181,
+    "b": 1307,
+    "light": "golden",
+    "note": "elevated_finale"
+  }
+]

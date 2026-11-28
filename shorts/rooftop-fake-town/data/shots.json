@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "a": 0,
+    "b": 146,
+    "light": "day",
+    "note": "rooftop_hook"
+  },
+  {
+    "id": 2,
+    "a": 146,
+    "b": 278,
+    "light": "day",
+    "note": "hangar_scale"
+  },
+  {
+    "id": 3,
+    "a": 278,
+    "b": 393,
+    "light": "golden",
+    "note": "hollywood_plan"
+  },
+  {
+    "id": 4,
+    "a": 393,
+    "b": 533,
+    "light": "day",
+    "note": "wild_miniatures"
+  },
+  {
+    "id": 5,
+    "a": 533,
+    "b": 710,
+    "light": "day",
+    "note": "two_layer_cutaway"
+  },
+  {
+    "id": 6,
+    "a": 710,
+    "b": 854,
+    "light": "day",
+    "note": "breaks_twist"
+  },
+  {
+    "id": 7,
+    "a": 854,
+    "b": 946,
+    "light": "golden",
+    "note": "street_signs_stroll"
+  },
+  {
+    "id": 8,
+    "a": 946,
+    "b": 1097,
+    "light": "golden",
+    "note": "secret_finale"
+  }
+]

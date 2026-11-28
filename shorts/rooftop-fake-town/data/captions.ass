@@ -1,0 +1,75 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H99000000,-1,0,0,0,100,100,0,0,1,8,2,2,160,160,445,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.05,0:00:00.46,Cap,,0,0,0,,In 1942,
+Dialogue: 0,0:00:00.46,0:00:01.27,Cap,,0,0,0,,engineers hid
+Dialogue: 0,0:00:01.27,0:00:01.67,Cap,,0,0,0,,a huge
+Dialogue: 0,0:00:01.67,0:00:02.69,Cap,,0,0,0,,airplane factory
+Dialogue: 0,0:00:02.69,0:00:03.36,Cap,,0,0,0,,by building
+Dialogue: 0,0:00:03.36,0:00:03.77,Cap,,0,0,0,,a fake
+Dialogue: 0,0:00:03.77,0:00:04.18,Cap,,0,0,0,,town on
+Dialogue: 0,0:00:04.18,0:00:04.74,Cap,,0,0,0,,its roof.
+Dialogue: 0,0:00:04.98,0:00:05.39,Cap,,0,0,0,,Inside,
+Dialogue: 0,0:00:05.39,0:00:05.73,Cap,,0,0,0,,30,000
+Dialogue: 0,0:00:05.73,0:00:06.55,Cap,,0,0,0,,workers built
+Dialogue: 0,0:00:06.55,0:00:07.17,Cap,,0,0,0,,300 planes
+Dialogue: 0,0:00:07.17,0:00:07.64,Cap,,0,0,0,,a month
+Dialogue: 0,0:00:07.64,0:00:08.05,Cap,,0,0,0,,an easy
+Dialogue: 0,0:00:08.05,0:00:08.74,Cap,,0,0,0,,target from
+Dialogue: 0,0:00:08.74,0:00:09.17,Cap,,0,0,0,,above.
+Dialogue: 0,0:00:09.35,0:00:10.02,Cap,,0,0,0,,So Hollywood
+Dialogue: 0,0:00:10.02,0:00:10.74,Cap,,0,0,0,,set designers
+Dialogue: 0,0:00:10.74,0:00:11.22,Cap,,0,0,0,,turned 26
+Dialogue: 0,0:00:11.22,0:00:11.65,Cap,,0,0,0,,acres of
+Dialogue: 0,0:00:11.65,0:00:12.13,Cap,,0,0,0,,roof into
+Dialogue: 0,0:00:12.13,0:00:12.49,Cap,,0,0,0,,a fake
+Dialogue: 0,0:00:12.49,0:00:12.94,Cap,,0,0,0,,suburb.
+Dialogue: 0,0:00:13.17,0:00:13.66,Cap,,0,0,0,,They built
+Dialogue: 0,0:00:13.66,0:00:14.32,Cap,,0,0,0,,canvas houses
+Dialogue: 0,0:00:14.32,0:00:14.70,Cap,,0,0,0,,under 6
+Dialogue: 0,0:00:14.70,0:00:15.14,Cap,,0,0,0,,feet tall,
+Dialogue: 0,0:00:15.14,0:00:15.85,Cap,,0,0,0,,feathered wire
+Dialogue: 0,0:00:15.85,0:00:16.12,Cap,,0,0,0,,trees,
+Dialogue: 0,0:00:16.12,0:00:16.56,Cap,,0,0,0,,and vents
+Dialogue: 0,0:00:16.56,0:00:17.16,Cap,,0,0,0,,painted like
+Dialogue: 0,0:00:17.16,0:00:17.68,Cap,,0,0,0,,hydrants.
+Dialogue: 0,0:00:17.85,0:00:18.37,Cap,,0,0,0,,From high
+Dialogue: 0,0:00:18.37,0:00:18.63,Cap,,0,0,0,,up it
+Dialogue: 0,0:00:18.63,0:00:19.28,Cap,,0,0,0,,looked like
+Dialogue: 0,0:00:19.28,0:00:19.94,Cap,,0,0,0,,parked cars
+Dialogue: 0,0:00:19.94,0:00:20.46,Cap,,0,0,0,,and quiet
+Dialogue: 0,0:00:20.46,0:00:20.78,Cap,,0,0,0,,lawns,
+Dialogue: 0,0:00:20.78,0:00:21.44,Cap,,0,0,0,,while giant
+Dialogue: 0,0:00:21.44,0:00:22.41,Cap,,0,0,0,,planes assembled
+Dialogue: 0,0:00:22.41,0:00:23.46,Cap,,0,0,0,,right underneath.
+Dialogue: 0,0:00:23.75,0:00:24.13,Cap,,0,0,0,,To fool
+Dialogue: 0,0:00:24.13,0:00:24.69,Cap,,0,0,0,,spy planes,
+Dialogue: 0,0:00:24.69,0:00:25.38,Cap,,0,0,0,,workers even
+Dialogue: 0,0:00:25.38,0:00:25.94,Cap,,0,0,0,,walked the
+Dialogue: 0,0:00:25.94,0:00:26.62,Cap,,0,0,0,,fake streets
+Dialogue: 0,0:00:26.62,0:00:27.06,Cap,,0,0,0,,on break
+Dialogue: 0,0:00:27.06,0:00:27.81,Cap,,0,0,0,,towering over
+Dialogue: 0,0:00:27.81,0:00:28.45,Cap,,0,0,0,,tiny roofs.
+Dialogue: 0,0:00:28.56,0:00:28.93,Cap,,0,0,0,,They even
+Dialogue: 0,0:00:28.93,0:00:29.30,Cap,,0,0,0,,named the
+Dialogue: 0,0:00:29.30,0:00:30.05,Cap,,0,0,0,,corners Synthetic
+Dialogue: 0,0:00:30.05,0:00:30.48,Cap,,0,0,0,,Street and
+Dialogue: 0,0:00:30.48,0:00:31.26,Cap,,0,0,0,,Burlap Boulevard.
+Dialogue: 0,0:00:31.64,0:00:32.17,Cap,,0,0,0,,No bomber
+Dialogue: 0,0:00:32.17,0:00:32.70,Cap,,0,0,0,,ever came
+Dialogue: 0,0:00:32.70,0:00:33.23,Cap,,0,0,0,,yet 30,000
+Dialogue: 0,0:00:33.23,0:00:33.96,Cap,,0,0,0,,workers kept
+Dialogue: 0,0:00:33.96,0:00:34.69,Cap,,0,0,0,,this rooftop
+Dialogue: 0,0:00:34.69,0:00:35.35,Cap,,0,0,0,,town secret
+Dialogue: 0,0:00:35.35,0:00:35.68,Cap,,0,0,0,,for 3
+Dialogue: 0,0:00:35.68,0:00:36.10,Cap,,0,0,0,,years.
